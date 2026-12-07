@@ -16,22 +16,16 @@ Escolha a forma que melhor se adapta ao seu projeto:
 
 ### Opção 1 — Instalação via npm (pacote local ou GitHub)
 
-**A partir de uma pasta local (no seu projeto front-end):**
-
-```bash
-npm install ../pokedex-figma/pokedex-icons
-```
-
-**A partir de um repositório GitHub (depois de subir a pasta):**
+**A partir do repositório GitHub:**
 
 ```bash
 npm install github:JoabsonDev/pokedex-icons
 ```
 
-**Se publicar no registro npm:**
+**A partir de uma pasta local (no seu projeto front-end):**
 
 ```bash
-npm install pokedex-icons
+npm install ../pokedex-figma/pokedex-icons
 ```
 
 ---
@@ -52,26 +46,16 @@ seu-projeto/
 
 ---
 
-### Opção 3 — Via CDN (após subir no GitHub ou publicar no npm)
+### Opção 3 — Via CDN (jsDelivr — direto do GitHub)
 
 Use os arquivos minificados de arquivo único em `dist/` (carregamento em **1 única requisição HTTP**, sem `@import`):
 
-**Via jsDelivr (GitHub — gratuito e instantâneo):**
-
 ```html
 <!-- Pacote completo (Tokens + Ícones + Badges/Chips) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JoabsonDev/pokedex-icons@v1.0.0/dist/pokedex-all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JoabsonDev/pokedex-icons@main/dist/pokedex-all.min.css" />
 
 <!-- Ou apenas os ícones -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JoabsonDev/pokedex-icons@v1.0.0/dist/pokedex-icons.min.css" />
-```
-
-**Via jsDelivr ou unpkg (npm):**
-
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pokedex-icons@1.0.0/dist/pokedex-all.min.css" />
-<!-- ou -->
-<link rel="stylesheet" href="https://unpkg.com/pokedex-icons@1.0.0/dist/pokedex-all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JoabsonDev/pokedex-icons@main/dist/pokedex-icons.min.css" />
 ```
 
 ---
@@ -80,14 +64,14 @@ Use os arquivos minificados de arquivo único em `dist/` (carregamento em **1 ú
 
 ### HTML puro
 
-Importe o pacote completo (`all.css`) ou apenas os arquivos que precisar:
+Adicione no `<head>` do seu HTML via **jsDelivr** (sem precisar baixar arquivos):
 
 ```html
 <!-- Tudo junto (Tokens + Ícones + Badges/Chips) -->
-<link rel="stylesheet" href="./css/all.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JoabsonDev/pokedex-icons@main/dist/pokedex-all.min.css" />
 
 <!-- Ou apenas os ícones -->
-<link rel="stylesheet" href="./css/pokedex-icons.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JoabsonDev/pokedex-icons@main/dist/pokedex-icons.min.css" />
 ```
 
 ### React / Vite / Next.js / Vue / Svelte
@@ -182,9 +166,9 @@ Por padrão, cada ícone herda o `font-size` do elemento pai (`1em`). Você tamb
 
 ---
 
-### 4. Badges de Tipo, Filter Chips e Integração com a PokéAPI
+### 4. Badges de Tipo e Filter Chips Prontos
 
-Importando `pokedex-badges.css` (ou `all.css`), você já tem os componentes de badge e chip com nomes semânticos idênticos ao campo `type.name` da **PokéAPI**:
+Importando `pokedex-badges.css` (ou `all.css`), você já tem os componentes de badge e chip com nomes semânticos para todos os 18 tipos (`grass`, `fire`, `water`, `fairy`, etc.):
 
 ```html
 <!-- Badges MD (Tela de Detalhes — com borda colorida de 1.5px) -->
@@ -213,17 +197,6 @@ Importando `pokedex-badges.css` (ou `all.css`), você já tem os componentes de 
 <button class="pk-chip">
   <i class="pk-icon pk-icon-refresh pk-icon-sm" aria-hidden="true"></i> Limpar filtros
 </button>
-```
-
-**Uso dinâmico direto com o retorno da PokéAPI (React / JSX):**
-
-```tsx
-{pokemon.types.map(({ type }) => (
-  <span key={type.name} className={`pk-badge pk-badge-${type.name}`}>
-    <i className={`pk-icon pk-icon-type-${type.name}`} aria-hidden="true" />
-    {type.name}
-  </span>
-))}
 ```
 
 ---
