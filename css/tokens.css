@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Pokédex Design Tokens — Synced with Figma Variables (fileKey: BEmXGdtTLBT3fO1EOO4NiM)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Semantic Surfaces */
+  --color-bg-canvas: #F5F7FA;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #EEF2F6;
+  --color-bg-brand: #E11D48;
+  --color-bg-chip-active: #C2F0C2;
+  --color-bg-ability-green: #DCFCE7;
+  --color-bg-ability-neutral: #EEF2F6;
+
+  /* Semantic Text */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+  --color-text-brand: #E11D48;
+  --color-text-inverse: #FFFFFF;
+
+  /* Semantic Borders */
+  --color-border-subtle: #E2E8F0;
+  --color-border-default: #CBD5E1;
+  --color-border-active: #22C55E;
+
+  /* Creature Type Palette (Background, Border, Foreground) */
+  --color-type-a-bg: #B7F0B7;
+  --color-type-a-border: #7CD686;
+  --color-type-a-fg: #15803D;
+
+  --color-type-b-bg: #FDBA8C;
+  --color-type-b-border: #F99A58;
+  --color-type-b-fg: #C2410C;
+
+  --color-type-c-bg: #BAE6FD;
+  --color-type-c-border: #7DD3FC;
+  --color-type-c-fg: #0369A1;
+
+  --color-type-d-bg: #FDE68A;
+  --color-type-d-border: #FACC15;
+  --color-type-d-fg: #A16207;
+
+  --color-type-e-bg: #E6D0FC;
+  --color-type-e-border: #C4A1F7;
+  --color-type-e-fg: #6D28D9;
+
+  --color-type-f-bg: #CBE4F9;
+  --color-type-f-ice-bg: #CFFAFE;
+  --color-type-f-steel-bg: #DCE4EE;
+  --color-type-f-border: #7DD3FC;
+  --color-type-f-fg: #0E7490;
+
+  --color-type-g-bg: #FBCFE8;
+  --color-type-g-border: #F472B6;
+  --color-type-g-fg: #BE185D;
+
+  --color-type-h-bg: #D6C2AD;
+  --color-type-h-earth-bg: #E5B993;
+  --color-type-h-border: #B89B84;
+  --color-type-h-fg: #5D4037;
+
+  --color-type-i-bg: #D9F99D;
+  --color-type-i-border: #A3E635;
+  --color-type-i-fg: #4D7C0F;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --spacing-4xl: 48px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-pill: 0 2px 8px rgba(15, 23, 42, 0.04);
+}

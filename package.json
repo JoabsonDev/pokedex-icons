@@ -1,0 +1,44 @@
+{
+  "name": "pokedex-icons",
+  "version": "1.0.0",
+  "description": "Biblioteca CSS pura de ícones vetoriais (SVG), design tokens, badges de tipo e filter chips para projetos Pokédex.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JoabsonDev/pokedex-icons.git"
+  },
+  "homepage": "https://github.com/JoabsonDev/pokedex-icons#readme",
+  "keywords": [
+    "pokedex",
+    "icons",
+    "css",
+    "svg",
+    "design-tokens",
+    "badges"
+  ],
+  "main": "./dist/pokedex-icons.min.css",
+  "style": "./dist/pokedex-icons.min.css",
+  "jsdelivr": "dist/pokedex-all.min.css",
+  "unpkg": "dist/pokedex-all.min.css",
+  "exports": {
+    ".": "./css/pokedex-icons.css",
+    "./min": "./dist/pokedex-icons.min.css",
+    "./icons": "./css/pokedex-icons.css",
+    "./tokens": "./css/tokens.css",
+    "./badges": "./css/pokedex-badges.css",
+    "./all": "./css/all.css",
+    "./all.min": "./dist/pokedex-all.min.css",
+    "./svg/*": "./svg/*"
+  },
+  "files": [
+    "css/",
+    "dist/",
+    "svg/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "python build.py",
+    "preview": "python -m http.server 4173"
+  }
+}

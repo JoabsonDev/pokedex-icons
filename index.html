@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex Icons — Biblioteca CSS de Ícones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/pokedex-icons.css" />
+  <link rel="stylesheet" href="./css/pokedex-badges.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg-canvas);
+      color: var(--color-text-primary);
+      line-height: 1.5;
+      padding-bottom: 64px;
+    }
+    header {
+      background: var(--color-bg-surface);
+      border-bottom: 1px solid var(--color-border-subtle);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .size-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--color-text-secondary);
+    }
+    .size-btn {
+      border: 1px solid var(--color-border-subtle);
+      background: var(--color-bg-surface);
+      color: var(--color-text-primary);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .size-btn.active {
+      background: var(--color-bg-brand);
+      border-color: var(--color-bg-brand);
+      color: #fff;
+    }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .section {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      margin-top: -12px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .detail-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: flex-start;
+    }
+    .detail-heading {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .stats-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 240px;
+    }
+    .stat-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+    }
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .icon-card {
+      background: var(--color-bg-canvas);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .icon-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-border-default);
+    }
+    .icon-stage {
+      width: 56px;
+      height: 56px;
+      background: #fff;
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-name {
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .icon-class {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      text-align: center;
+    }
+    .icon-actions {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+    .copy-btn {
+      flex: 1;
+      border: 1px solid var(--color-border-subtle);
+      background: #fff;
+      color: var(--color-text-primary);
+      border-radius: var(--radius-sm);
+      padding: 5px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: var(--color-bg-subtle);
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--color-text-primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <i class="pk-icon pk-icon-pokeball pk-icon-2xl"></i>
+      <span>Pokédex Icons — Lib CSS</span>
+    </div>
+    <div class="size-controls">
+      <span>Tamanho no grid:</span>
+      <button class="size-btn" data-size="14px">14px</button>
+      <button class="size-btn" data-size="16px">16px</button>
+      <button class="size-btn" data-size="20px">20px</button>
+      <button class="size-btn active" data-size="24px">24px</button>
+      <button class="size-btn" data-size="32px">32px</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Preview fiel aos protótipos: Badges MD & SM + Chips + Detalhes -->
+    <section class="section">
+      <h2 class="section-title"><i class="pk-icon pk-icon-stats pk-icon-lg"></i> Preview Real dos Componentes (Alinhamento + Bordas)</h2>
+      <p class="section-sub">Comparação direta com o protótipo da Home e da Tela de Detalhes.</p>
+
+      <div class="detail-preview">
+        <div>
+          <div class="detail-heading">Florínia</div>
+          <div class="row">
+            <span class="pk-badge pk-badge-md pk-badge-a"><i class="pk-icon pk-icon-type-a"></i> Tipo A</span>
+            <span class="pk-badge pk-badge-md pk-badge-e"><i class="pk-icon pk-icon-type-e"></i> Tipo B</span>
+          </div>
+        </div>
+
+        <div class="stats-demo">
+          <div class="row" style="gap: 18px;">
+            <span class="stat-line"><i class="pk-icon pk-icon-ruler pk-icon-md" style="color:#334155"></i> Altura</span>
+            <span class="stat-line"><i class="pk-icon pk-icon-weight pk-icon-md" style="color:#334155"></i> Peso</span>
+          </div>
+          <div class="stat-line" style="font-weight:700; color:#0F172A; font-size:16px;">
+            <i class="pk-icon pk-icon-stats pk-icon-lg" style="color:#334155"></i> Atributos Base
+          </div>
+          <div class="stat-line"><i class="pk-icon pk-icon-heart pk-icon-md" style="color:#E11D48"></i> HP</div>
+          <div class="stat-line"><i class="pk-icon pk-icon-swords pk-icon-md" style="color:#334155"></i> Ataque</div>
+          <div class="stat-line"><i class="pk-icon pk-icon-shield pk-icon-md" style="color:#334155"></i> Defesa</div>
+          <div class="stat-line"><i class="pk-icon pk-icon-bolt pk-icon-md" style="color:#334155"></i> Velocidade</div>
+        </div>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--color-border-subtle);" />
+
+      <div class="row">
+        <span style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600;">
+          <i class="pk-icon pk-icon-filter pk-icon-md"></i> Filtrar por tipo:
+        </span>
+        <button class="pk-chip is-active"><i class="pk-icon pk-icon-type-a"></i> Tipo A</button>
+        <button class="pk-chip"><i class="pk-icon pk-icon-type-b"></i> Tipo B</button>
+        <button class="pk-chip"><i class="pk-icon pk-icon-type-c"></i> Tipo C</button>
+        <button class="pk-chip"><i class="pk-icon pk-icon-type-d"></i> Tipo D</button>
+        <button class="pk-chip"><i class="pk-icon pk-icon-type-e"></i> Tipo E</button>
+        <button class="pk-chip">Todos</button>
+        <button class="pk-chip"><i class="pk-icon pk-icon-refresh pk-icon-sm"></i> Limpar filtros</button>
+      </div>
+
+      <div class="row">
+        <span class="pk-badge pk-badge-a"><i class="pk-icon pk-icon-type-a"></i> Tipo A</span>
+        <span class="pk-badge pk-badge-b"><i class="pk-icon pk-icon-type-b-circle"></i> Tipo B</span>
+        <span class="pk-badge pk-badge-c"><i class="pk-icon pk-icon-type-c"></i> Tipo C</span>
+        <span class="pk-badge pk-badge-d"><i class="pk-icon pk-icon-type-d"></i> Tipo D</span>
+        <span class="pk-badge pk-badge-e"><i class="pk-icon pk-icon-type-e"></i> Tipo E</span>
+        <span class="pk-badge pk-badge-f-ice"><i class="pk-icon pk-icon-type-f-ice"></i> Tipo F (Gelo)</span>
+        <span class="pk-badge pk-badge-f-steel"><i class="pk-icon pk-icon-type-f-steel"></i> Tipo F (Aço)</span>
+        <span class="pk-badge pk-badge-g"><i class="pk-icon pk-icon-type-g"></i> Tipo G</span>
+        <span class="pk-badge pk-badge-h"><i class="pk-icon pk-icon-type-h-moon"></i> Tipo H (Lua)</span>
+        <span class="pk-badge pk-badge-h-earth"><i class="pk-icon pk-icon-type-h-mountain"></i> Tipo H (Terra)</span>
+        <span class="pk-badge pk-badge-i"><i class="pk-icon pk-icon-type-i"></i> Tipo I</span>
+      </div>
+    </section>
+
+    <!-- 2. Catálogo Completo (32 ícones) -->
+    <section class="section">
+      <h2 class="section-title">Catálogo Completo — 32 Ícones</h2>
+      <p class="section-sub">Clique em <strong>HTML</strong> para copiar a tag pronta ou em <strong>SVG</strong> para colar direto no Figma (Ctrl+V).</p>
+      <div id="catalog" class="icon-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Copiado!</div>
+
+  <script>
+    const ICONS = [
+      { id: "pokeball", label: "Pokéball Logo", color: null },
+      { id: "pokeball-watermark", label: "Pokéball Watermark", color: "#9BB0D4" },
+      { id: "type-a", label: "Tipo A (Planta)", color: null },
+      { id: "type-b", label: "Tipo B (Fogo Filtro)", color: null },
+      { id: "type-b-circle", label: "Tipo B (Fogo Card)", color: null },
+      { id: "type-c", label: "Tipo C (Água)", color: null },
+      { id: "type-d", label: "Tipo D (Elétrico)", color: null },
+      { id: "type-e", label: "Tipo E / B (Fantasma)", color: null },
+      { id: "type-f-ice", label: "Tipo F (Gelo)", color: null },
+      { id: "type-f-steel", label: "Tipo F (Aço)", color: null },
+      { id: "type-g", label: "Tipo G (Estrela)", color: null },
+      { id: "type-h-moon", label: "Tipo H (Lua)", color: null },
+      { id: "type-h-mountain", label: "Tipo H (Montanha)", color: null },
+      { id: "type-i", label: "Tipo I (Inseto)", color: null },
+      { id: "home", label: "Home (Catálogo)", color: "#E11D48" },
+      { id: "info", label: "Info (Sobre)", color: "#1E293B" },
+      { id: "search", label: "Buscar", color: "#64748B" },
+      { id: "close", label: "Fechar / Limpar", color: "#64748B" },
+      { id: "filter", label: "Filtrar", color: "#0F172A" },
+      { id: "refresh", label: "Limpar Filtros", color: "#0F172A" },
+      { id: "arrow-right", label: "Seta Direita", color: "#0F172A" },
+      { id: "arrow-left", label: "Seta Esquerda", color: "#0F172A" },
+      { id: "chevron-left", label: "Chevron Esquerda", color: "#334155" },
+      { id: "chevron-right", label: "Chevron Direita", color: "#334155" },
+      { id: "chevron-down", label: "Chevron Baixo", color: "#334155" },
+      { id: "ruler", label: "Altura (Régua)", color: "#334155" },
+      { id: "weight", label: "Peso (Kettlebell)", color: "#334155" },
+      { id: "stats", label: "Atributos Base", color: "#334155" },
+      { id: "heart", label: "HP (Coração)", color: "#E11D48" },
+      { id: "swords", label: "Ataque (Espadas)", color: "#334155" },
+      { id: "shield", label: "Defesa (Escudo)", color: "#334155" },
+      { id: "bolt", label: "Velocidade (Raio)", color: "#334155" }
+    ];
+
+    const catalog = document.getElementById("catalog");
+    const toast = document.getElementById("toast");
+    let currentSize = "24px";
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function render() {
+      catalog.innerHTML = "";
+      for (const ic of ICONS) {
+        const card = document.createElement("div");
+        card.className = "icon-card";
+        const colorStyle = ic.color ? `color:${ic.color};` : "";
+        card.innerHTML = `
+          <div class="icon-stage">
+            <i class="pk-icon pk-icon-${ic.id}" style="--pk-icon-size:${currentSize}; ${colorStyle}"></i>
+          </div>
+          <div class="icon-name">${ic.label}</div>
+          <div class="icon-class">.pk-icon-${ic.id}</div>
+          <div class="icon-actions">
+            <button class="copy-btn" data-copy-html="${ic.id}">Copiar HTML</button>
+            <button class="copy-btn" data-copy-svg="${ic.id}">SVG</button>
+          </div>
+        `;
+        catalog.appendChild(card);
+      }
+    }
+
+    catalog.addEventListener("click", async (e) => {
+      const htmlId = e.target.getAttribute("data-copy-html");
+      const svgId = e.target.getAttribute("data-copy-svg");
+      if (htmlId) {
+        const snippet = `<i class="pk-icon pk-icon-${htmlId}" aria-hidden="true"></i>`;
+        await navigator.clipboard.writeText(snippet);
+        showToast(`Copiado: .pk-icon-${htmlId}`);
+      } else if (svgId) {
+        try {
+          const res = await fetch(`./svg/${svgId}.svg`);
+          const txt = await res.text();
+          await navigator.clipboard.writeText(txt);
+          showToast(`SVG ${svgId}.svg copiado (cole no Figma!)`);
+        } catch {
+          showToast(`Abra ./svg/${svgId}.svg (fetch precisa de servidor local)`);
+        }
+      }
+    });
+
+    document.querySelectorAll(".size-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentSize = btn.dataset.size;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
