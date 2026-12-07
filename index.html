@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pokédex Icons — Biblioteca CSS de Ícones</title>
+  <title>Pokédex Icons — Documentação e Catálogo CSS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -12,36 +12,367 @@
   <link rel="stylesheet" href="./css/pokedex-badges.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: var(--font-sans);
       background: var(--color-bg-canvas);
       color: var(--color-text-primary);
-      line-height: 1.5;
-      padding-bottom: 64px;
+      line-height: 1.55;
+      padding-bottom: 72px;
     }
+
+    /* Header */
     header {
-      background: var(--color-bg-surface);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--color-border-subtle);
-      padding: 18px 32px;
+      padding: 14px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 16px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--color-text-primary);
+      text-decoration: none;
+    }
+    .version-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--color-bg-subtle);
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border-subtle);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover {
+      background: var(--color-bg-subtle);
+      color: var(--color-text-primary);
+    }
+    .nav-link.cta {
+      background: var(--color-bg-brand);
+      color: var(--color-text-inverse);
+    }
+    .nav-link.cta:hover {
+      filter: brightness(0.95);
+    }
+
+    /* Layout */
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .section {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-margin-top: 84px;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-title {
       font-size: 20px;
       font-weight: 800;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-sub {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      margin-top: 4px;
+    }
+    .sub-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin-bottom: 6px;
+    }
+    .muted-text {
+      font-size: 13.5px;
+      color: var(--color-text-secondary);
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--color-border-subtle);
+      margin: 4px 0;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF5F7 100%);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 32px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+      max-width: 780px;
+    }
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .feature-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-subtle);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-pill);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--color-border-subtle);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      border: 1px solid var(--color-border-subtle);
+      background: var(--color-bg-canvas);
+      color: var(--color-text-secondary);
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
+    }
+    .tab-btn.active {
+      background: var(--color-bg-brand);
+      border-color: var(--color-bg-brand);
+      color: #fff;
+    }
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* Code blocks */
+    .code-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .code-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+    .code-wrap {
+      position: relative;
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .code-wrap pre {
+      padding: 14px 86px 14px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .code-copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .code-copy-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    code.inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      background: var(--color-bg-subtle);
+      color: var(--color-text-primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--color-bg-canvas);
+      border: 1px solid var(--color-border-subtle);
+      border-left: 3px solid var(--color-bg-brand);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--color-text-secondary);
+    }
+    .callout strong {
+      color: var(--color-text-primary);
+    }
+
+    /* Guide grid & Tables */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .doc-card {
+      background: var(--color-bg-canvas);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .doc-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-surface);
+    }
+    table.doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.doc-table th,
+    table.doc-table td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+    table.doc-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.doc-table th {
+      background: var(--color-bg-subtle);
+      font-weight: 700;
+      color: var(--color-text-primary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Catalog Controls */
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+    .search-box .pk-icon-search {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-full);
+      background: var(--color-bg-canvas);
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--color-text-primary);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: var(--color-bg-brand);
+      background: var(--color-bg-surface);
     }
     .size-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 13px;
       color: var(--color-text-secondary);
     }
@@ -49,7 +380,7 @@
       border: 1px solid var(--color-border-subtle);
       background: var(--color-bg-surface);
       color: var(--color-text-primary);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: var(--radius-full);
       font-family: inherit;
       font-size: 12px;
@@ -61,69 +392,34 @@
       border-color: var(--color-bg-brand);
       color: #fff;
     }
-    main {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 32px 24px 0;
+    .filter-pills {
       display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-    .section {
-      background: var(--color-bg-surface);
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-card);
-      padding: 24px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
-    .section-sub {
-      font-size: 13px;
+    .filter-pill {
+      border: 1px solid var(--color-border-subtle);
+      background: var(--color-bg-surface);
       color: var(--color-text-secondary);
-      margin-top: -12px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
+    .filter-pill:hover {
+      border-color: var(--color-border-default);
+      color: var(--color-text-primary);
     }
-    .detail-preview {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px;
-      align-items: flex-start;
+    .filter-pill.active {
+      background: var(--color-text-primary);
+      border-color: var(--color-text-primary);
+      color: #fff;
     }
-    .detail-heading {
-      font-size: 40px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 12px;
-    }
-    .stats-demo {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 240px;
-    }
-    .stat-line {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--color-text-secondary);
-    }
+
+    /* Icon Grid */
     .icon-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -155,7 +451,7 @@
       justify-content: center;
     }
     .icon-name {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       text-align: center;
     }
@@ -164,6 +460,7 @@
       font-size: 11px;
       color: var(--color-text-secondary);
       text-align: center;
+      word-break: break-all;
     }
     .icon-actions {
       display: flex;
@@ -185,6 +482,33 @@
     .copy-btn:hover {
       background: var(--color-bg-subtle);
     }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--color-text-secondary);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .step-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--color-text-secondary);
+    }
+    .step-list strong {
+      color: var(--color-text-primary);
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -205,133 +529,454 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    @media (max-width: 640px) {
+      header { padding: 12px 16px; }
+      main { padding: 20px 14px 0; }
+      .hero, .section { padding: 20px 18px; }
+      .hero h1 { font-size: 22px; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <i class="pk-icon pk-icon-pokeball pk-icon-2xl"></i>
-      <span>Pokédex Icons — Lib CSS</span>
-    </div>
-    <div class="size-controls">
-      <span>Tamanho no grid:</span>
-      <button class="size-btn" data-size="14px">14px</button>
-      <button class="size-btn" data-size="16px">16px</button>
-      <button class="size-btn" data-size="20px">20px</button>
-      <button class="size-btn active" data-size="24px">24px</button>
-      <button class="size-btn" data-size="32px">32px</button>
-    </div>
+    <a class="brand" href="#">
+      <i class="pk-icon pk-icon-pokeball pk-icon-2xl" aria-hidden="true"></i>
+      <span>Pokédex Icons</span>
+      <span class="version-pill">v1.0.0</span>
+    </a>
+    <nav class="nav-links" aria-label="Navegação da documentação">
+      <a class="nav-link" href="#instalacao">Instalação</a>
+      <a class="nav-link" href="#importar">Como Importar</a>
+      <a class="nav-link" href="#guia-uso">Guia de Uso</a>
+      <a class="nav-link" href="#catalogo">Catálogo (32)</a>
+      <a class="nav-link cta" href="https://github.com/JoabsonDev/pokedex-icons" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
   </header>
 
   <main>
-    <!-- 1. Preview fiel aos protótipos: Badges MD & SM + Chips + Detalhes -->
-    <section class="section">
-      <h2 class="section-title"><i class="pk-icon pk-icon-stats pk-icon-lg"></i> Preview Real dos Componentes (Alinhamento + Bordas)</h2>
-      <p class="section-sub">Comparação direta com o protótipo da Home e da Tela de Detalhes.</p>
-
-      <div class="detail-preview">
-        <div>
-          <div class="detail-heading">Florínia</div>
-          <div class="row">
-            <span class="pk-badge pk-badge-md pk-badge-a"><i class="pk-icon pk-icon-type-a"></i> Tipo A</span>
-            <span class="pk-badge pk-badge-md pk-badge-e"><i class="pk-icon pk-icon-type-e"></i> Tipo B</span>
-          </div>
-        </div>
-
-        <div class="stats-demo">
-          <div class="row" style="gap: 18px;">
-            <span class="stat-line"><i class="pk-icon pk-icon-ruler pk-icon-md" style="color:#334155"></i> Altura</span>
-            <span class="stat-line"><i class="pk-icon pk-icon-weight pk-icon-md" style="color:#334155"></i> Peso</span>
-          </div>
-          <div class="stat-line" style="font-weight:700; color:#0F172A; font-size:16px;">
-            <i class="pk-icon pk-icon-stats pk-icon-lg" style="color:#334155"></i> Atributos Base
-          </div>
-          <div class="stat-line"><i class="pk-icon pk-icon-heart pk-icon-md" style="color:#E11D48"></i> HP</div>
-          <div class="stat-line"><i class="pk-icon pk-icon-swords pk-icon-md" style="color:#334155"></i> Ataque</div>
-          <div class="stat-line"><i class="pk-icon pk-icon-shield pk-icon-md" style="color:#334155"></i> Defesa</div>
-          <div class="stat-line"><i class="pk-icon pk-icon-bolt pk-icon-md" style="color:#334155"></i> Velocidade</div>
-        </div>
-      </div>
-
-      <hr style="border:none; border-top:1px solid var(--color-border-subtle);" />
-
-      <div class="row">
-        <span style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600;">
-          <i class="pk-icon pk-icon-filter pk-icon-md"></i> Filtrar por tipo:
-        </span>
-        <button class="pk-chip is-active"><i class="pk-icon pk-icon-type-a"></i> Tipo A</button>
-        <button class="pk-chip"><i class="pk-icon pk-icon-type-b"></i> Tipo B</button>
-        <button class="pk-chip"><i class="pk-icon pk-icon-type-c"></i> Tipo C</button>
-        <button class="pk-chip"><i class="pk-icon pk-icon-type-d"></i> Tipo D</button>
-        <button class="pk-chip"><i class="pk-icon pk-icon-type-e"></i> Tipo E</button>
-        <button class="pk-chip">Todos</button>
-        <button class="pk-chip"><i class="pk-icon pk-icon-refresh pk-icon-sm"></i> Limpar filtros</button>
-      </div>
-
-      <div class="row">
-        <span class="pk-badge pk-badge-a"><i class="pk-icon pk-icon-type-a"></i> Tipo A</span>
-        <span class="pk-badge pk-badge-b"><i class="pk-icon pk-icon-type-b-circle"></i> Tipo B</span>
-        <span class="pk-badge pk-badge-c"><i class="pk-icon pk-icon-type-c"></i> Tipo C</span>
-        <span class="pk-badge pk-badge-d"><i class="pk-icon pk-icon-type-d"></i> Tipo D</span>
-        <span class="pk-badge pk-badge-e"><i class="pk-icon pk-icon-type-e"></i> Tipo E</span>
-        <span class="pk-badge pk-badge-f-ice"><i class="pk-icon pk-icon-type-f-ice"></i> Tipo F (Gelo)</span>
-        <span class="pk-badge pk-badge-f-steel"><i class="pk-icon pk-icon-type-f-steel"></i> Tipo F (Aço)</span>
-        <span class="pk-badge pk-badge-g"><i class="pk-icon pk-icon-type-g"></i> Tipo G</span>
-        <span class="pk-badge pk-badge-h"><i class="pk-icon pk-icon-type-h-moon"></i> Tipo H (Lua)</span>
-        <span class="pk-badge pk-badge-h-earth"><i class="pk-icon pk-icon-type-h-mountain"></i> Tipo H (Terra)</span>
-        <span class="pk-badge pk-badge-i"><i class="pk-icon pk-icon-type-i"></i> Tipo I</span>
+    <!-- Hero / Introdução -->
+    <section class="hero">
+      <h1>
+        <i class="pk-icon pk-icon-pokeball pk-icon-2xl" aria-hidden="true"></i>
+        Pokédex Icons — Biblioteca CSS Pura
+      </h1>
+      <p>
+        Biblioteca <strong>CSS pura</strong> (zero JavaScript, zero dependências) com <strong>32 ícones vetoriais em SVG</strong>,
+        <strong>Design Tokens</strong> sincronizados com o Figma e componentes prontos de <strong>Badges</strong> e <strong>Filter Chips</strong>
+        para projetos Pokédex.
+      </p>
+      <div class="feature-pills">
+        <span class="feature-pill"><i class="pk-icon pk-icon-bolt pk-icon-sm" style="color:#E11D48" aria-hidden="true"></i> Zero JS e zero dependências</span>
+        <span class="feature-pill"><i class="pk-icon pk-icon-type-a pk-icon-sm" aria-hidden="true"></i> Ícones coloridos fiéis ao design</span>
+        <span class="feature-pill"><i class="pk-icon pk-icon-heart pk-icon-sm" style="color:#E11D48" aria-hidden="true"></i> Mask herdando currentColor</span>
+        <span class="feature-pill"><i class="pk-icon pk-icon-stats pk-icon-sm" aria-hidden="true"></i> 32 SVGs individuais para Figma</span>
       </div>
     </section>
 
-    <!-- 2. Catálogo Completo (32 ícones) -->
-    <section class="section">
-      <h2 class="section-title">Catálogo Completo — 32 Ícones</h2>
-      <p class="section-sub">Clique em <strong>HTML</strong> para copiar a tag pronta ou em <strong>SVG</strong> para colar direto no Figma (Ctrl+V).</p>
+    <!-- 1. Instalação -->
+    <section id="instalacao" class="section">
+      <div>
+        <h2 class="section-title">
+          <i class="pk-icon pk-icon-bolt pk-icon-lg" style="color:#E11D48" aria-hidden="true"></i>
+          Instalação
+        </h2>
+        <p class="section-sub">Escolha a forma que melhor se adapta ao seu projeto: CDN instantânea, npm ou cópia direta dos arquivos CSS.</p>
+      </div>
+
+      <div class="tabs" data-tab-group="install">
+        <button class="tab-btn active" data-tab="install-cdn">Via CDN (jsDelivr)</button>
+        <button class="tab-btn" data-tab="install-npm">Via npm (GitHub / Local)</button>
+        <button class="tab-btn" data-tab="install-copy">Cópia Direta (css/)</button>
+      </div>
+
+      <!-- Tab CDN -->
+      <div class="tab-panel active" id="install-cdn">
+        <p class="muted-text">
+          Use os arquivos minificados de arquivo único em <code class="inline">dist/</code> (carregamento em <strong>1 única requisição HTTP</strong>, sem <code class="inline">@import</code>):
+        </p>
+        <div class="code-group">
+          <span class="code-label">Via jsDelivr (GitHub — gratuito e instantâneo)</span>
+          <div class="code-wrap">
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <pre><code>&lt;!-- Pacote completo (Tokens + Ícones + Badges/Chips) --&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JoabsonDev/pokedex-icons@v1.0.0/dist/pokedex-all.min.css" /&gt;
+
+&lt;!-- Ou apenas os ícones --&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JoabsonDev/pokedex-icons@v1.0.0/dist/pokedex-icons.min.css" /&gt;</code></pre>
+          </div>
+        </div>
+        <div class="code-group">
+          <span class="code-label">Via jsDelivr ou unpkg (quando publicado no npm)</span>
+          <div class="code-wrap">
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pokedex-icons@1.0.0/dist/pokedex-all.min.css" /&gt;
+&lt;!-- ou --&gt;
+&lt;link rel="stylesheet" href="https://unpkg.com/pokedex-icons@1.0.0/dist/pokedex-all.min.css" /&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab npm -->
+      <div class="tab-panel" id="install-npm">
+        <div class="code-group">
+          <span class="code-label">Direto do repositório GitHub</span>
+          <div class="code-wrap">
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <pre><code>npm install github:JoabsonDev/pokedex-icons</code></pre>
+          </div>
+        </div>
+        <div class="code-group">
+          <span class="code-label">A partir de uma pasta local</span>
+          <div class="code-wrap">
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <pre><code>npm install ../pokedex-figma/pokedex-icons</code></pre>
+          </div>
+        </div>
+        <div class="code-group">
+          <span class="code-label">Via registro npm (caso publicado)</span>
+          <div class="code-wrap">
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <pre><code>npm install pokedex-icons</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Cópia Direta -->
+      <div class="tab-panel" id="install-copy">
+        <p class="muted-text">
+          Copie apenas a pasta <code class="inline">css/</code> para dentro do seu projeto (ex.: <code class="inline">src/styles/pokedex-icons/</code> ou <code class="inline">public/css/</code>):
+        </p>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <pre><code>seu-projeto/
+└── styles/
+    └── pokedex-icons/
+        ├── all.css
+        ├── tokens.css
+        ├── pokedex-icons.css
+        └── pokedex-badges.css</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Como Importar -->
+    <section id="importar" class="section">
+      <div>
+        <h2 class="section-title">
+          <i class="pk-icon pk-icon-info pk-icon-lg" aria-hidden="true"></i>
+          Como Importar
+        </h2>
+        <p class="section-sub">Importe o pacote completo ou apenas os módulos que precisar em HTML, React, Vite, Next.js, Vue, Svelte ou Tailwind CSS.</p>
+      </div>
+
+      <div class="tabs" data-tab-group="import">
+        <button class="tab-btn active" data-tab="import-html">HTML puro</button>
+        <button class="tab-btn" data-tab="import-js">React / Vite / Next / Vue / Svelte</button>
+        <button class="tab-btn" data-tab="import-css">CSS / SCSS / Tailwind CSS</button>
+      </div>
+
+      <div class="tab-panel active" id="import-html">
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <pre><code>&lt;!-- Tudo junto (Tokens + Ícones + Badges/Chips) --&gt;
+&lt;link rel="stylesheet" href="./css/all.css" /&gt;
+
+&lt;!-- Ou apenas os ícones --&gt;
+&lt;link rel="stylesheet" href="./css/pokedex-icons.css" /&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="import-js">
+        <p class="muted-text">No arquivo principal (<code class="inline">main.tsx</code>, <code class="inline">main.js</code>, <code class="inline">app/layout.tsx</code> ou <code class="inline">App.vue</code>):</p>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <pre><code>// Pacote completo (Tokens + Ícones + Badges/Chips)
+import "pokedex-icons/all";
+
+// Ou importe separadamente:
+import "pokedex-icons/tokens";
+import "pokedex-icons";        // apenas ícones
+import "pokedex-icons/badges"; // badges e filter chips</code></pre>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="import-css">
+        <p class="muted-text">No seu <code class="inline">globals.css</code> ou <code class="inline">index.css</code>:</p>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <pre><code>@import "pokedex-icons/all";
+/* ou caminho relativo: */
+@import "./styles/pokedex-icons/all.css";</code></pre>
+        </div>
+        <p class="muted-text">Com <strong>Tailwind CSS</strong>, combine classes utilitárias diretamente com <code class="inline">.pk-icon</code>:</p>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <pre><code>&lt;i class="pk-icon pk-icon-heart pk-icon-md text-rose-600"&gt;&lt;/i&gt;
+&lt;i class="pk-icon pk-icon-swords pk-icon-lg text-slate-700"&gt;&lt;/i&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Guia de Uso -->
+    <section id="guia-uso" class="section">
+      <div>
+        <h2 class="section-title">
+          <i class="pk-icon pk-icon-stats pk-icon-lg" aria-hidden="true"></i>
+          Guia de Uso
+        </h2>
+        <p class="section-sub">Sintaxe das classes, escalas de tamanho, controle de cores e componentes de badges e filter chips.</p>
+      </div>
+
+      <div class="guide-grid">
+        <!-- Sintaxe básica -->
+        <div class="doc-card">
+          <div>
+            <h3 class="sub-heading">1. Sintaxe básica</h3>
+            <p class="muted-text">Todo ícone usa a classe base <code class="inline">.pk-icon</code> + o nome <code class="inline">.pk-icon-&lt;nome&gt;</code>:</p>
+          </div>
+          <div class="code-wrap">
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <pre><code>&lt;i class="pk-icon pk-icon-pokeball pk-icon-2xl" aria-hidden="true"&gt;&lt;/i&gt;
+&lt;i class="pk-icon pk-icon-type-a pk-icon-lg" aria-hidden="true"&gt;&lt;/i&gt;
+&lt;i class="pk-icon pk-icon-heart pk-icon-md" aria-hidden="true"&gt;&lt;/i&gt;</code></pre>
+          </div>
+          <div class="callout">
+            <strong>Acessibilidade:</strong> use <code class="inline">aria-hidden="true"</code> em ícones decorativos. Quando o ícone estiver sozinho em um botão, adicione <code class="inline">aria-label</code> no <code class="inline">&lt;button&gt;</code>.
+          </div>
+        </div>
+
+        <!-- Cores -->
+        <div class="doc-card">
+          <div>
+            <h3 class="sub-heading">2. Cores</h3>
+            <p class="muted-text">
+              Ícones de <strong>Marca e Tipos</strong> mantêm suas cores oficiais. Ícones de <strong>UI, Navegação, Atributos e Watermark</strong> usam <code class="inline">mask</code> e herdam <code class="inline">currentColor</code>:
+            </p>
+          </div>
+          <div class="code-wrap">
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <pre><code>&lt;!-- Cor inline --&gt;
+&lt;i class="pk-icon pk-icon-heart pk-icon-md" style="color: #E11D48"&gt;&lt;/i&gt;
+
+&lt;!-- Cor via Design Token --&gt;
+&lt;i class="pk-icon pk-icon-home pk-icon-md" style="color: var(--color-text-brand)"&gt;&lt;/i&gt;
+
+&lt;!-- Marca d'água de Pokébola inclinada --&gt;
+&lt;i class="pk-icon pk-icon-pokeball-watermark"
+   style="--pk-icon-size: 240px; color: rgba(155, 176, 212, 0.18); transform: rotate(-16deg);"&gt;
+&lt;/i&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tamanhos -->
+      <div class="doc-card">
+        <div>
+          <h3 class="sub-heading">3. Tamanhos</h3>
+          <p class="muted-text">Por padrão cada ícone herda o <code class="inline">font-size</code> do pai (<code class="inline">1em</code>). Use as classes utilitárias abaixo ou a variável <code class="inline">--pk-icon-size</code>:</p>
+        </div>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Preview</th>
+                <th>Classe</th>
+                <th>Tamanho</th>
+                <th>Uso recomendado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><i class="pk-icon pk-icon-pokeball pk-icon-xs" aria-hidden="true"></i></td>
+                <td><code class="inline">.pk-icon-xs</code></td>
+                <td><code class="inline">12px</code></td>
+                <td>Metadados compactos</td>
+              </tr>
+              <tr>
+                <td><i class="pk-icon pk-icon-pokeball pk-icon-sm" aria-hidden="true"></i></td>
+                <td><code class="inline">.pk-icon-sm</code></td>
+                <td><code class="inline">14px</code></td>
+                <td>Badges de card (SM), setas de botão</td>
+              </tr>
+              <tr>
+                <td><i class="pk-icon pk-icon-pokeball pk-icon-md" aria-hidden="true"></i></td>
+                <td><code class="inline">.pk-icon-md</code></td>
+                <td><code class="inline">16px</code></td>
+                <td>Filter chips, navegação, atributos (HP, Ataque)</td>
+              </tr>
+              <tr>
+                <td><i class="pk-icon pk-icon-pokeball pk-icon-lg" aria-hidden="true"></i></td>
+                <td><code class="inline">.pk-icon-lg</code></td>
+                <td><code class="inline">20px</code></td>
+                <td>Badges de detalhes (MD), títulos de seção</td>
+              </tr>
+              <tr>
+                <td><i class="pk-icon pk-icon-pokeball pk-icon-xl" aria-hidden="true"></i></td>
+                <td><code class="inline">.pk-icon-xl</code></td>
+                <td><code class="inline">24px</code></td>
+                <td>Cabeçalhos mobile, ações principais</td>
+              </tr>
+              <tr>
+                <td><i class="pk-icon pk-icon-pokeball pk-icon-2xl" aria-hidden="true"></i></td>
+                <td><code class="inline">.pk-icon-2xl</code></td>
+                <td><code class="inline">28px</code></td>
+                <td>Logo Pokéball no header desktop</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-group">
+          <span class="code-label">Tamanho customizado via CSS variable</span>
+          <div class="code-wrap">
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <pre><code>&lt;i class="pk-icon pk-icon-type-a" style="--pk-icon-size: 36px"&gt;&lt;/i&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges e Chips -->
+      <div class="doc-card">
+        <div>
+          <h3 class="sub-heading">4. Badges de Tipo e Filter Chips Prontos</h3>
+          <p class="muted-text">Importando <code class="inline">pokedex-badges.css</code> (ou <code class="inline">all.css</code>), você já conta com badges SM/MD e filter chips alinhados:</p>
+        </div>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <pre><code>&lt;!-- Badges MD (Tela de Detalhes — com borda colorida de 1.5px) --&gt;
+&lt;span class="pk-badge pk-badge-md pk-badge-a"&gt;
+  &lt;i class="pk-icon pk-icon-type-a" aria-hidden="true"&gt;&lt;/i&gt; Tipo A
+&lt;/span&gt;
+
+&lt;!-- Badges SM (Cards da Home) --&gt;
+&lt;span class="pk-badge pk-badge-b"&gt;
+  &lt;i class="pk-icon pk-icon-type-b-circle" aria-hidden="true"&gt;&lt;/i&gt; Tipo B
+&lt;/span&gt;
+
+&lt;!-- Filter Chips --&gt;
+&lt;button class="pk-chip is-active"&gt;
+  &lt;i class="pk-icon pk-icon-type-a" aria-hidden="true"&gt;&lt;/i&gt; Tipo A
+&lt;/button&gt;
+&lt;button class="pk-chip"&gt;
+  &lt;i class="pk-icon pk-icon-refresh pk-icon-sm" aria-hidden="true"&gt;&lt;/i&gt; Limpar filtros
+&lt;/button&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Catálogo Completo (32 ícones) -->
+    <section id="catalogo" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <i class="pk-icon pk-icon-home pk-icon-lg" style="color:#E11D48" aria-hidden="true"></i>
+            Catálogo Completo — 32 Ícones
+          </h2>
+          <p class="section-sub">Clique em <strong>Copiar HTML</strong> para copiar a tag pronta ou em <strong>SVG</strong> para colar direto no Figma (<code class="inline">Ctrl+V</code>).</p>
+        </div>
+        <div class="size-controls">
+          <span>Tamanho:</span>
+          <button class="size-btn" data-size="14px">14px</button>
+          <button class="size-btn" data-size="16px">16px</button>
+          <button class="size-btn" data-size="20px">20px</button>
+          <button class="size-btn active" data-size="24px">24px</button>
+          <button class="size-btn" data-size="32px">32px</button>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="search-box">
+          <i class="pk-icon pk-icon-search pk-icon-md" aria-hidden="true"></i>
+          <input id="searchInput" class="search-input" type="search" placeholder="Buscar ícone por nome ou classe..." aria-label="Buscar ícone" />
+        </div>
+        <div class="filter-pills" id="categoryFilters">
+          <button class="filter-pill active" data-cat="all">Todos (32)</button>
+          <button class="filter-pill" data-cat="marca">Marca (2)</button>
+          <button class="filter-pill" data-cat="tipos">Tipos (12)</button>
+          <button class="filter-pill" data-cat="ui">UI &amp; Navegação (11)</button>
+          <button class="filter-pill" data-cat="atributos">Atributos (7)</button>
+        </div>
+      </div>
+
       <div id="catalog" class="icon-grid"></div>
+    </section>
+
+    <!-- 5. Figma & Compatibilidade -->
+    <section class="section">
+      <div class="footer-grid">
+        <div>
+          <h2 class="section-title" style="font-size:17px; margin-bottom:10px;">
+            <i class="pk-icon pk-icon-type-g pk-icon-md" aria-hidden="true"></i>
+            Como Usar os SVGs no Figma
+          </h2>
+          <ol class="step-list">
+            <li>Todos os 32 arquivos individuais em <code class="inline">svg/*.svg</code> estão normalizados em <code class="inline">24×24</code>.</li>
+            <li>Clique em <strong>SVG</strong> em qualquer card acima e pressione <strong>Ctrl+V</strong> no Figma (ou arraste os arquivos da pasta <code class="inline">svg/</code>).</li>
+            <li>Defina <strong>Constraints → Scale</strong> (Horizontal e Vertical) nas camadas vetoriais para manter o alinhamento centralizado ao redimensionar.</li>
+          </ol>
+        </div>
+        <div>
+          <h2 class="section-title" style="font-size:17px; margin-bottom:10px;">
+            <i class="pk-icon pk-icon-shield pk-icon-md" aria-hidden="true"></i>
+            Compatibilidade de Navegadores
+          </h2>
+          <p class="muted-text">
+            Compatível com todos os navegadores modernos (Chrome, Edge, Firefox e Safari iOS/macOS) graças ao uso conjunto de
+            <code class="inline">-webkit-mask-image</code> e <code class="inline">mask-image</code>.
+          </p>
+          <p class="muted-text" style="margin-top:10px;">
+            Licença MIT — código-fonte e releases disponíveis em
+            <a href="https://github.com/JoabsonDev/pokedex-icons" target="_blank" rel="noopener noreferrer" style="color:var(--color-text-brand); font-weight:600; text-decoration:none;">github.com/JoabsonDev/pokedex-icons</a>.
+          </p>
+        </div>
+      </div>
     </section>
   </main>
 
-  <div id="toast" class="toast">Copiado!</div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copiado!</div>
 
   <script>
     const ICONS = [
-      { id: "pokeball", label: "Pokéball Logo", color: null },
-      { id: "pokeball-watermark", label: "Pokéball Watermark", color: "#9BB0D4" },
-      { id: "type-a", label: "Tipo A (Planta)", color: null },
-      { id: "type-b", label: "Tipo B (Fogo Filtro)", color: null },
-      { id: "type-b-circle", label: "Tipo B (Fogo Card)", color: null },
-      { id: "type-c", label: "Tipo C (Água)", color: null },
-      { id: "type-d", label: "Tipo D (Elétrico)", color: null },
-      { id: "type-e", label: "Tipo E / B (Fantasma)", color: null },
-      { id: "type-f-ice", label: "Tipo F (Gelo)", color: null },
-      { id: "type-f-steel", label: "Tipo F (Aço)", color: null },
-      { id: "type-g", label: "Tipo G (Estrela)", color: null },
-      { id: "type-h-moon", label: "Tipo H (Lua)", color: null },
-      { id: "type-h-mountain", label: "Tipo H (Montanha)", color: null },
-      { id: "type-i", label: "Tipo I (Inseto)", color: null },
-      { id: "home", label: "Home (Catálogo)", color: "#E11D48" },
-      { id: "info", label: "Info (Sobre)", color: "#1E293B" },
-      { id: "search", label: "Buscar", color: "#64748B" },
-      { id: "close", label: "Fechar / Limpar", color: "#64748B" },
-      { id: "filter", label: "Filtrar", color: "#0F172A" },
-      { id: "refresh", label: "Limpar Filtros", color: "#0F172A" },
-      { id: "arrow-right", label: "Seta Direita", color: "#0F172A" },
-      { id: "arrow-left", label: "Seta Esquerda", color: "#0F172A" },
-      { id: "chevron-left", label: "Chevron Esquerda", color: "#334155" },
-      { id: "chevron-right", label: "Chevron Direita", color: "#334155" },
-      { id: "chevron-down", label: "Chevron Baixo", color: "#334155" },
-      { id: "ruler", label: "Altura (Régua)", color: "#334155" },
-      { id: "weight", label: "Peso (Kettlebell)", color: "#334155" },
-      { id: "stats", label: "Atributos Base", color: "#334155" },
-      { id: "heart", label: "HP (Coração)", color: "#E11D48" },
-      { id: "swords", label: "Ataque (Espadas)", color: "#334155" },
-      { id: "shield", label: "Defesa (Escudo)", color: "#334155" },
-      { id: "bolt", label: "Velocidade (Raio)", color: "#334155" }
+      { id: "pokeball", label: "Pokéball Logo", cat: "marca", color: null },
+      { id: "pokeball-watermark", label: "Pokéball Watermark", cat: "marca", color: "#9BB0D4" },
+      { id: "type-a", label: "Tipo A (Planta)", cat: "tipos", color: null },
+      { id: "type-b", label: "Tipo B (Fogo Filtro)", cat: "tipos", color: null },
+      { id: "type-b-circle", label: "Tipo B (Fogo Card)", cat: "tipos", color: null },
+      { id: "type-c", label: "Tipo C (Água)", cat: "tipos", color: null },
+      { id: "type-d", label: "Tipo D (Elétrico)", cat: "tipos", color: null },
+      { id: "type-e", label: "Tipo E / B (Fantasma)", cat: "tipos", color: null },
+      { id: "type-f-ice", label: "Tipo F (Gelo)", cat: "tipos", color: null },
+      { id: "type-f-steel", label: "Tipo F (Aço)", cat: "tipos", color: null },
+      { id: "type-g", label: "Tipo G (Estrela)", cat: "tipos", color: null },
+      { id: "type-h-moon", label: "Tipo H (Lua)", cat: "tipos", color: null },
+      { id: "type-h-mountain", label: "Tipo H (Montanha)", cat: "tipos", color: null },
+      { id: "type-i", label: "Tipo I (Inseto)", cat: "tipos", color: null },
+      { id: "home", label: "Home (Catálogo)", cat: "ui", color: "#E11D48" },
+      { id: "info", label: "Info (Sobre)", cat: "ui", color: "#1E293B" },
+      { id: "search", label: "Buscar", cat: "ui", color: "#64748B" },
+      { id: "close", label: "Fechar / Limpar", cat: "ui", color: "#64748B" },
+      { id: "filter", label: "Filtrar", cat: "ui", color: "#0F172A" },
+      { id: "refresh", label: "Limpar Filtros", cat: "ui", color: "#0F172A" },
+      { id: "arrow-right", label: "Seta Direita", cat: "ui", color: "#0F172A" },
+      { id: "arrow-left", label: "Seta Esquerda", cat: "ui", color: "#0F172A" },
+      { id: "chevron-left", label: "Chevron Esquerda", cat: "ui", color: "#334155" },
+      { id: "chevron-right", label: "Chevron Direita", cat: "ui", color: "#334155" },
+      { id: "chevron-down", label: "Chevron Baixo", cat: "ui", color: "#334155" },
+      { id: "ruler", label: "Altura (Régua)", cat: "atributos", color: "#334155" },
+      { id: "weight", label: "Peso (Kettlebell)", cat: "atributos", color: "#334155" },
+      { id: "stats", label: "Atributos Base", cat: "atributos", color: "#334155" },
+      { id: "heart", label: "HP (Coração)", cat: "atributos", color: "#E11D48" },
+      { id: "swords", label: "Ataque (Espadas)", cat: "atributos", color: "#334155" },
+      { id: "shield", label: "Defesa (Escudo)", cat: "atributos", color: "#334155" },
+      { id: "bolt", label: "Velocidade (Raio)", cat: "atributos", color: "#334155" }
     ];
 
     const catalog = document.getElementById("catalog");
     const toast = document.getElementById("toast");
+    const searchInput = document.getElementById("searchInput");
     let currentSize = "24px";
+    let currentCat = "all";
+    let currentQuery = "";
 
     function showToast(msg) {
       toast.textContent = msg;
@@ -342,13 +987,28 @@
 
     function render() {
       catalog.innerHTML = "";
-      for (const ic of ICONS) {
+      const q = currentQuery.trim().toLowerCase();
+      const filtered = ICONS.filter(ic => {
+        const matchesCat = currentCat === "all" || ic.cat === currentCat;
+        const matchesQuery = !q || ic.label.toLowerCase().includes(q) || ic.id.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = `Nenhum ícone encontrado para "${currentQuery}".`;
+        catalog.appendChild(empty);
+        return;
+      }
+
+      for (const ic of filtered) {
         const card = document.createElement("div");
         card.className = "icon-card";
         const colorStyle = ic.color ? `color:${ic.color};` : "";
         card.innerHTML = `
           <div class="icon-stage">
-            <i class="pk-icon pk-icon-${ic.id}" style="--pk-icon-size:${currentSize}; ${colorStyle}"></i>
+            <i class="pk-icon pk-icon-${ic.id}" style="--pk-icon-size:${currentSize}; ${colorStyle}" aria-hidden="true"></i>
           </div>
           <div class="icon-name">${ic.label}</div>
           <div class="icon-class">.pk-icon-${ic.id}</div>
@@ -361,6 +1021,37 @@
       }
     }
 
+    // Tabs (Instalação & Como Importar)
+    document.querySelectorAll(".tabs").forEach(tabBar => {
+      const buttons = tabBar.querySelectorAll(".tab-btn");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => {
+            b.classList.remove("active");
+            const panel = document.getElementById(b.dataset.tab);
+            if (panel) panel.classList.remove("active");
+          });
+          btn.classList.add("active");
+          const activePanel = document.getElementById(btn.dataset.tab);
+          if (activePanel) activePanel.classList.add("active");
+        });
+      });
+    });
+
+    // Botões de copiar blocos de código
+    document.querySelectorAll("[data-copy-code]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const code = btn.parentElement.querySelector("pre code");
+        if (!code) return;
+        await navigator.clipboard.writeText(code.textContent);
+        const original = btn.textContent;
+        btn.textContent = "Copiado!";
+        showToast("Código copiado para a área de transferência!");
+        setTimeout(() => { btn.textContent = original; }, 1400);
+      });
+    });
+
+    // Catálogo: copiar HTML / SVG
     catalog.addEventListener("click", async (e) => {
       const htmlId = e.target.getAttribute("data-copy-html");
       const svgId = e.target.getAttribute("data-copy-svg");
@@ -375,11 +1066,12 @@
           await navigator.clipboard.writeText(txt);
           showToast(`SVG ${svgId}.svg copiado (cole no Figma!)`);
         } catch {
-          showToast(`Abra ./svg/${svgId}.svg (fetch precisa de servidor local)`);
+          showToast(`Abra ./svg/${svgId}.svg (fetch precisa de servidor HTTP)`);
         }
       }
     });
 
+    // Controle de tamanho
     document.querySelectorAll(".size-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
@@ -387,6 +1079,22 @@
         currentSize = btn.dataset.size;
         render();
       });
+    });
+
+    // Filtro de categoria
+    document.querySelectorAll("#categoryFilters .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryFilters .filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    // Busca no catálogo
+    searchInput.addEventListener("input", (e) => {
+      currentQuery = e.target.value;
+      render();
     });
 
     render();
