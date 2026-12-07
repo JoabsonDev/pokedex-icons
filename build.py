@@ -40,59 +40,59 @@ ICONS = {
 </svg>"""
     },
 
-    # === Creature Type Icons (1:1 Matched to 4x Zoomed Reference) ===
-    "type-a": {
+    # === Pokémon Type Icons (Semantic PokéAPI names — all 18 official types) ===
+    "type-grass": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo A (Planta)",
+        "label": "Grass (Planta)",
         # Plump leaf with flat-top/vertical-right corner tip, full rounded belly, thin steep stem, and tapered white inner vein
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M20.4 3.1C15.1 2.8 9.2 4.5 6.6 8.4C4.5 11.5 4.8 15.5 7.2 17.8L5.7 21.1C5.5 21.5 5.8 21.9 6.2 21.9C6.5 21.9 6.8 21.7 6.9 21.4L8.2 18.6C10.9 20.1 14.8 19.7 17.5 17.0C20.2 14.3 20.8 9.3 20.4 3.1Z" fill="#178A3D"/>
   <path d="M8.0 17.4C9.5 13.7 12.6 10.6 16.7 8.1C13.6 11.2 11.2 14.2 9.4 17.8C8.8 18.2 7.8 17.9 8.0 17.4Z" fill="#DCFCE7"/>
 </svg>"""
     },
-    "type-b": {
+    "type-fire": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo B (Fogo — Filtro)",
+        "label": "Fire (Fogo)",
         # 3-tongue vibrant flame with clean inverted inner teardrop cutout
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M12.3 2.2C12.3 2.2 16.0 5.5 16.4 9.2C17.2 8.4 17.7 7.3 17.9 6.4C19.6 8.6 20.2 11.5 19.6 14.4C18.8 18.2 15.7 21.2 11.9 21.2C7.8 21.2 4.6 17.9 4.6 13.8C4.6 10.2 6.8 7.4 8.2 6.2C8.1 7.9 9.0 9.1 9.7 8.8C10.3 8.5 9.8 4.8 12.3 2.2Z" fill="#F26318"/>
   <path d="M12.0 20.4C13.9 20.4 15.1 18.9 15.1 17.1C15.1 15.2 13.4 13.4 12.1 12.1C11.1 13.5 9.3 15.2 9.3 17.1C9.3 18.9 10.4 20.4 12.0 20.4Z" fill="#FFFFFF"/>
 </svg>"""
     },
-    "type-b-circle": {
+    "type-fire-circle": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo B (Fogo — Card)",
+        "label": "Fire Circle (Fogo — Card)",
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <circle cx="12" cy="12" r="10.2" fill="#EA580C"/>
   <path d="M12.4 5.2C12.4 5.2 16.6 8.4 16.6 13.0C16.6 15.9 14.5 18.3 11.9 18.3C9.3 18.3 7.4 16.0 7.4 13.2C7.4 11.0 8.6 9.3 9.7 8.4C9.6 9.6 10.3 10.4 10.9 10.1C11.3 9.9 11.0 7.2 12.4 5.2Z" fill="#FFFFFF"/>
 </svg>"""
     },
-    "type-c": {
+    "type-water": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo C (Água)",
+        "label": "Water (Água)",
         # Plump rounded blue teardrop with curved left specular highlight
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M12 2.4C12 2.4 5.0 9.9 5.0 14.9C5.0 18.8 8.1 21.6 12 21.6C15.9 21.6 19.0 18.8 19.0 14.9C19.0 9.9 12 2.4 12 2.4Z" fill="#0E76D1"/>
   <path d="M8.5 13.8C8.3 16.1 9.5 18.0 11.3 18.6" stroke="#BAE6FD" stroke-width="1.9" stroke-linecap="round"/>
 </svg>"""
     },
-    "type-d": {
+    "type-electric": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo D (Elétrico)",
+        "label": "Electric (Elétrico)",
         # Chunky wide golden lightning bolt matching 4x zoom
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M8.6 2.6H16.6L13.3 10.1H18.9L8.7 21.6L11.4 13.2H5.6L8.6 2.6Z" fill="#EAB308"/>
 </svg>"""
     },
-    "type-e": {
+    "type-ghost": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo E / B (Fantasma)",
+        "label": "Ghost (Fantasma)",
         # Exact 4x-zoomed purple dome ghost with stubby side arms, tall oval white eyes, and 2 distinct square-rounded bottom legs
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M12 3.0C7.5 3.0 4.5 6.4 4.5 11.2V12.4C3.3 12.8 2.6 13.7 2.8 14.8C3.0 15.8 3.9 16.4 5.0 16.4H5.6V19.6C5.6 20.4 6.2 21.0 7.0 21.0H7.8C8.5 21.0 9.0 20.5 9.2 19.8C10.0 20.2 11.0 20.4 12.0 20.4C13.0 20.4 14.0 20.2 14.8 19.8C15.0 20.5 15.5 21.0 16.2 21.0H17.0C17.8 21.0 18.4 20.4 18.4 19.6V16.4H19.0C20.1 16.4 21.0 15.8 21.2 14.8C21.4 13.7 20.7 12.8 19.5 12.4V11.2C19.5 6.4 16.5 3.0 12 3.0Z" fill="#6E2BBF"/>
@@ -100,63 +100,145 @@ ICONS = {
   <ellipse cx="14.7" cy="11.2" rx="1.95" ry="2.35" fill="#FFFFFF"/>
 </svg>"""
     },
-    "type-f-ice": {
+    "type-ice": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo F (Gelo)",
+        "label": "Ice (Gelo)",
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M12 2.4V21.6M3.7 7.2L20.3 16.8M20.3 7.2L3.7 16.8" stroke="#157AA8" stroke-width="2.1" stroke-linecap="round"/>
   <path d="M9.5 4.8L12 7.2L14.5 4.8M9.5 19.2L12 16.8L14.5 19.2M5.0 10.6L7.6 9.5L6.8 6.8M19.0 13.4L16.4 14.5L17.2 17.2M17.2 6.8L16.4 9.5L19.0 10.6M6.8 17.2L7.6 14.5L5.0 13.4" stroke="#157AA8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="12" cy="12" r="2.0" fill="#CFFAFE" stroke="#157AA8" stroke-width="1.7"/>
 </svg>"""
     },
-    "type-f-steel": {
+    "type-steel": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo F (Aço / Cristal)",
+        "label": "Steel (Aço)",
         # Chunky 6-point gear-star with round center hole
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M12 2.5L14.7 6.3L19.3 6.2L17.6 10.6L20.6 14.2L16.3 16.1L16.2 20.8L12 18.6L7.8 20.8L7.7 16.1L3.4 14.2L6.4 10.6L4.7 6.2L9.3 6.3L12 2.5Z" fill="#4B6078"/>
   <circle cx="12" cy="12" r="3.4" fill="#DCE4EE"/>
 </svg>"""
     },
-    "type-g": {
+    "type-fairy": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo G (Fada / Estrela)",
+        "label": "Fairy (Fada)",
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M12 2.5L15.0 8.5L21.5 9.4L16.8 14.0L17.9 20.5L12 17.4L6.1 20.5L7.2 14.0L2.5 9.4L9.0 8.5L12 2.5Z" fill="#B523A8"/>
 </svg>"""
     },
-    "type-h-moon": {
+    "type-dark": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo H (Noturno / Lua)",
+        "label": "Dark (Noturno)",
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <circle cx="12" cy="12" r="10.2" fill="#33241D"/>
   <path d="M14.8 16.0C11.4 16.0 8.8 13.4 8.8 10.0C8.8 8.5 9.3 7.1 10.2 6.0C7.2 6.6 5.2 9.2 5.2 12.2C5.2 15.8 8.1 18.6 11.7 18.6C14.3 18.6 16.5 17.0 17.5 14.8C16.7 15.6 15.8 16.0 14.8 16.0Z" fill="#FFFFFF"/>
 </svg>"""
     },
-    "type-h-mountain": {
+    "type-ground": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo H (Terra / Montanha)",
+        "label": "Ground (Terra)",
         # Warm brown circle with 3 crisp white jagged mountain peaks
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <circle cx="12" cy="12" r="10.2" fill="#985A26"/>
   <path d="M4.8 16.6L8.0 10.8L9.6 12.8L12.0 7.4L14.6 12.6L16.2 10.4L19.2 16.6H4.8Z" fill="#FFFFFF"/>
 </svg>"""
     },
-    "type-i": {
+    "type-bug": {
         "mode": "color",
         "category": "Tipos",
-        "label": "Tipo I (Inseto)",
+        "label": "Bug (Inseto)",
         "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M9.0 3.8C9.6 4.8 10.3 5.8 10.7 6.8M15.0 3.8C14.4 4.8 13.7 5.8 13.3 6.8" stroke="#4B7A16" stroke-width="1.9" stroke-linecap="round"/>
   <circle cx="12" cy="7.6" r="2.8" fill="#4B7A16"/>
   <ellipse cx="12" cy="14.6" rx="5.2" ry="6.0" fill="#4B7A16"/>
   <path d="M12 9.0V20.4" stroke="#D9F99D" stroke-width="1.5"/>
   <path d="M4.4 10.6C5.6 10.6 6.4 11.2 7.2 11.8M19.6 10.6C18.4 10.6 17.6 11.2 16.8 11.8M3.8 14.6H7.0M17.0 14.6H20.2M4.8 18.6C5.8 18.2 6.6 17.8 7.5 17.4M19.2 18.6C18.2 18.2 17.4 17.8 16.5 17.4" stroke="#4B7A16" stroke-width="1.9" stroke-linecap="round"/>
+</svg>"""
+    },
+    "type-normal": {
+        "mode": "color",
+        "category": "Tipos",
+        "label": "Normal",
+        # Clean concentric ring badge matching classic Pokémon Normal emblem
+        "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <circle cx="12" cy="12" r="9.4" fill="#64748B"/>
+  <circle cx="12" cy="12" r="5.6" fill="#F1F5F9"/>
+  <circle cx="12" cy="12" r="3.0" fill="#64748B"/>
+</svg>"""
+    },
+    "type-poison": {
+        "mode": "color",
+        "category": "Tipos",
+        "label": "Poison (Veneno)",
+        # Toxic purple bubbling orb emblem with crisp pale lavender bubbles
+        "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M12 3.0C7.0 3.0 3.0 6.8 3.0 11.6C3.0 14.6 4.7 17.1 7.2 18.5C7.6 20.0 9.0 21.0 10.6 21.0C11.6 21.0 12.5 20.6 13.1 19.9C13.7 20.4 14.4 20.7 15.3 20.7C16.9 20.7 18.2 19.5 18.4 17.9C20.0 16.4 21.0 14.1 21.0 11.6C21.0 6.8 17.0 3.0 12 3.0Z" fill="#9333EA"/>
+  <circle cx="9.2" cy="10.8" r="2.2" fill="#F3E8FF"/>
+  <circle cx="15.0" cy="12.6" r="1.7" fill="#F3E8FF"/>
+  <circle cx="13.4" cy="7.6" r="1.2" fill="#F3E8FF"/>
+</svg>"""
+    },
+    "type-flying": {
+        "mode": "color",
+        "category": "Tipos",
+        "label": "Flying (Voador)",
+        # Sweeping sky-blue stylized wing with feather cuts
+        "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M20.8 4.2C15.2 4.4 9.5 7.2 5.4 11.8C4.0 13.4 3.2 15.2 3.2 17.2C3.2 18.7 4.4 19.8 5.9 19.8C8.6 19.8 11.6 18.7 14.4 17.0L11.8 15.6C14.1 15.0 16.4 13.8 18.2 12.1L15.4 11.2C17.8 9.8 19.8 7.4 20.8 4.2Z" fill="#0284C7"/>
+  <path d="M7.2 16.2C9.5 13.2 12.6 10.6 16.4 8.6" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round"/>
+</svg>"""
+    },
+    "type-fighting": {
+        "mode": "color",
+        "category": "Tipos",
+        "label": "Fighting (Lutador)",
+        # Bold crimson clenched fist emblem
+        "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <rect x="4.6" y="6.8" width="14.8" height="10.4" rx="4.2" fill="#DC2626"/>
+  <rect x="7.4" y="15.8" width="9.2" height="4.8" rx="2.0" fill="#DC2626"/>
+  <circle cx="7.2" cy="7.2" r="2.1" fill="#DC2626"/>
+  <circle cx="10.4" cy="6.2" r="2.2" fill="#DC2626"/>
+  <circle cx="13.8" cy="6.2" r="2.2" fill="#DC2626"/>
+  <circle cx="17.0" cy="7.2" r="2.1" fill="#DC2626"/>
+  <path d="M8.8 6.4V10.4M12.0 5.8V10.4M15.2 6.4V10.4" stroke="#FEE2E2" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M8.6 11.6H15.2C16.1 11.6 16.8 12.3 16.8 13.2C16.8 14.1 16.1 14.8 15.2 14.8H11.6" stroke="#FEE2E2" stroke-width="1.6" stroke-linecap="round"/>
+</svg>"""
+    },
+    "type-psychic": {
+        "mode": "color",
+        "category": "Tipos",
+        "label": "Psychic (Psíquico)",
+        # Mystic pink concentric eye / hypnotic wave
+        "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M2.4 12C4.6 7.4 8.0 5.0 12 5.0C16.0 5.0 19.4 7.4 21.6 12C19.4 16.6 16.0 19.0 12 19.0C8.0 19.0 4.6 16.6 2.4 12Z" fill="#DB2777"/>
+  <circle cx="12" cy="12" r="4.6" fill="#FCE7F3"/>
+  <circle cx="12" cy="12" r="2.3" fill="#DB2777"/>
+</svg>"""
+    },
+    "type-rock": {
+        "mode": "color",
+        "category": "Tipos",
+        "label": "Rock (Pedra)",
+        # Faceted angular boulder emblem
+        "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M8.2 3.8L16.2 4.6L21.0 10.6L18.4 19.2L7.4 20.2L3.0 14.2L4.8 7.4L8.2 3.8Z" fill="#854D0E"/>
+  <path d="M8.2 3.8L12.6 11.2L3.0 14.2L4.8 7.4L8.2 3.8Z" fill="#A16207"/>
+  <path d="M12.6 11.2L16.2 4.6L21.0 10.6L18.4 19.2L12.6 11.2Z" fill="#CA8A04"/>
+  <path d="M8.2 3.8L12.6 11.2L18.4 19.2M12.6 11.2L3.0 14.2M12.6 11.2L16.2 4.6" stroke="#FEF3C7" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>"""
+    },
+    "type-dragon": {
+        "mode": "color",
+        "category": "Tipos",
+        "label": "Dragon (Dragão)",
+        # Stylized indigo dragon crest / head emblem
+        "svg": """<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M5.2 4.2L10.4 7.0L14.2 3.2L15.4 7.8L20.4 8.6L16.8 12.2L19.6 15.6L13.8 16.4L14.6 20.8L8.8 18.2L4.0 19.6L6.4 14.4L3.6 10.8L7.4 9.6L5.2 4.2Z" fill="#4F46E5"/>
+  <path d="M10.2 11.0L14.0 10.2L12.6 13.0L10.2 11.0Z" fill="#E0E7FF"/>
 </svg>"""
     },
 
@@ -333,6 +415,12 @@ def svg_data_uri(svg: str) -> str:
 
 
 def build():
+    # Clean stale SVG files before generating current set
+    expected_svgs = {f"{name}.svg" for name in ICONS}
+    for old_svg in SVG_DIR.glob("*.svg"):
+        if old_svg.name not in expected_svgs:
+            old_svg.unlink()
+
     for name, meta in ICONS.items():
         (SVG_DIR / f"{name}.svg").write_text(meta["svg"].strip() + "\n", encoding="utf-8")
 

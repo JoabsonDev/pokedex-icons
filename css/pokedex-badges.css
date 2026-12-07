@@ -34,19 +34,25 @@
   --pk-icon-size: 20px;
 }
 
-/* Type color variants */
-.pk-badge-a       { background: var(--color-type-a-bg); border-color: var(--color-type-a-border); }
-.pk-badge-b       { background: var(--color-type-b-bg); border-color: var(--color-type-b-border); }
-.pk-badge-c       { background: var(--color-type-c-bg); border-color: var(--color-type-c-border); }
-.pk-badge-d       { background: var(--color-type-d-bg); border-color: var(--color-type-d-border); }
-.pk-badge-e       { background: var(--color-type-e-bg); border-color: var(--color-type-e-border); }
-.pk-badge-f       { background: var(--color-type-f-bg); border-color: var(--color-type-f-border); }
-.pk-badge-f-ice   { background: var(--color-type-f-ice-bg); border-color: var(--color-type-f-border); }
-.pk-badge-f-steel { background: var(--color-type-f-steel-bg); border-color: #CBD5E1; }
-.pk-badge-g       { background: var(--color-type-g-bg); border-color: var(--color-type-g-border); }
-.pk-badge-h       { background: var(--color-type-h-bg); border-color: var(--color-type-h-border); }
-.pk-badge-h-earth { background: var(--color-type-h-earth-bg); border-color: #D99B66; }
-.pk-badge-i       { background: var(--color-type-i-bg); border-color: var(--color-type-i-border); }
+/* Pokémon Type color variants (Semantic PokéAPI names — all 18 types) */
+.pk-badge-grass    { background: var(--color-type-grass-bg); border-color: var(--color-type-grass-border); }
+.pk-badge-fire     { background: var(--color-type-fire-bg); border-color: var(--color-type-fire-border); }
+.pk-badge-water    { background: var(--color-type-water-bg); border-color: var(--color-type-water-border); }
+.pk-badge-electric { background: var(--color-type-electric-bg); border-color: var(--color-type-electric-border); }
+.pk-badge-ghost    { background: var(--color-type-ghost-bg); border-color: var(--color-type-ghost-border); }
+.pk-badge-ice      { background: var(--color-type-ice-bg); border-color: var(--color-type-ice-border); }
+.pk-badge-steel    { background: var(--color-type-steel-bg); border-color: var(--color-type-steel-border); }
+.pk-badge-fairy    { background: var(--color-type-fairy-bg); border-color: var(--color-type-fairy-border); }
+.pk-badge-dark     { background: var(--color-type-dark-bg); border-color: var(--color-type-dark-border); }
+.pk-badge-ground   { background: var(--color-type-ground-bg); border-color: var(--color-type-ground-border); }
+.pk-badge-bug      { background: var(--color-type-bug-bg); border-color: var(--color-type-bug-border); }
+.pk-badge-normal   { background: var(--color-type-normal-bg); border-color: var(--color-type-normal-border); }
+.pk-badge-poison   { background: var(--color-type-poison-bg); border-color: var(--color-type-poison-border); }
+.pk-badge-flying   { background: var(--color-type-flying-bg); border-color: var(--color-type-flying-border); }
+.pk-badge-fighting { background: var(--color-type-fighting-bg); border-color: var(--color-type-fighting-border); }
+.pk-badge-psychic  { background: var(--color-type-psychic-bg); border-color: var(--color-type-psychic-border); }
+.pk-badge-rock     { background: var(--color-type-rock-bg); border-color: var(--color-type-rock-border); }
+.pk-badge-dragon   { background: var(--color-type-dragon-bg); border-color: var(--color-type-dragon-border); }
 
 /* Filter Chips */
 .pk-chip {

@@ -1,12 +1,12 @@
 # Pokédex Icons
 
-Biblioteca **CSS pura** (zero JavaScript, zero dependências) com **32 ícones vetoriais em SVG**, **Design Tokens** sincronizados com o Figma e componentes prontos de **Badges** e **Filter Chips** para projetos Pokédex.
+Biblioteca **CSS pura** (zero JavaScript, zero dependências) com **39 ícones vetoriais em SVG** (incluindo todos os **18 tipos oficiais da PokéAPI**), **Design Tokens** sincronizados com o Figma e componentes prontos de **Badges** e **Filter Chips** para projetos Pokédex.
 
 - **Leve e sem dependências:** apenas CSS com SVG inline (`data:image/svg+xml`).
 - **Alinhamento centralizado garantido:** ícones renderizados em `inline-block` com `vertical-align: middle` e suporte a Flexbox.
 - **Monocromáticos dinâmicos:** ícones de interface e atributos usam CSS `mask-image`, herdando automaticamente a propriedade `color` (`currentColor`).
-- **Coloridos fiéis ao design:** ícones de marca e tipos mantêm múltiplas cores, brilhos e recortes originais.
-- **Pronto para Figma e Front-end:** acompanha os 32 arquivos `.svg` individuais em `svg/`.
+- **Coloridos fiéis ao design e compatíveis com a PokéAPI:** classes de tipos seguem exatamente `type.name` da PokéAPI (`grass`, `fire`, `water`, `fairy`, etc.).
+- **Pronto para Figma e Front-end:** acompanha os 39 arquivos `.svg` individuais em `svg/`.
 
 ---
 
@@ -131,7 +131,8 @@ Todo ícone usa a classe base `.pk-icon` + o nome do ícone `.pk-icon-<nome>`:
 
 ```html
 <i class="pk-icon pk-icon-pokeball pk-icon-2xl" aria-hidden="true"></i>
-<i class="pk-icon pk-icon-type-a pk-icon-lg" aria-hidden="true"></i>
+<i class="pk-icon pk-icon-type-water pk-icon-lg" aria-hidden="true"></i>
+<i class="pk-icon pk-icon-type-fairy pk-icon-lg" aria-hidden="true"></i>
 <i class="pk-icon pk-icon-heart pk-icon-md" aria-hidden="true"></i>
 ```
 
@@ -155,7 +156,7 @@ Por padrão, cada ícone herda o `font-size` do elemento pai (`1em`). Você tamb
 **Tamanho customizado:**
 
 ```html
-<i class="pk-icon pk-icon-type-a" style="--pk-icon-size: 36px"></i>
+<i class="pk-icon pk-icon-type-grass" style="--pk-icon-size: 36px"></i>
 ```
 
 ---
@@ -181,42 +182,53 @@ Por padrão, cada ícone herda o `font-size` do elemento pai (`1em`). Você tamb
 
 ---
 
-### 4. Badges de Tipo e Filter Chips Prontos
+### 4. Badges de Tipo, Filter Chips e Integração com a PokéAPI
 
-Importando `pokedex-badges.css` (ou `all.css`), você já tem os componentes de badge e chip com alinhamento vertical exato:
+Importando `pokedex-badges.css` (ou `all.css`), você já tem os componentes de badge e chip com nomes semânticos idênticos ao campo `type.name` da **PokéAPI**:
 
 ```html
 <!-- Badges MD (Tela de Detalhes — com borda colorida de 1.5px) -->
-<span class="pk-badge pk-badge-md pk-badge-a">
-  <i class="pk-icon pk-icon-type-a" aria-hidden="true"></i> Tipo A
+<span class="pk-badge pk-badge-md pk-badge-water">
+  <i class="pk-icon pk-icon-type-water" aria-hidden="true"></i> Water
 </span>
-<span class="pk-badge pk-badge-md pk-badge-e">
-  <i class="pk-icon pk-icon-type-e" aria-hidden="true"></i> Tipo B
+<span class="pk-badge pk-badge-md pk-badge-fairy">
+  <i class="pk-icon pk-icon-type-fairy" aria-hidden="true"></i> Fairy
 </span>
 
 <!-- Badges SM (Cards da Home) -->
-<span class="pk-badge pk-badge-b">
-  <i class="pk-icon pk-icon-type-b-circle" aria-hidden="true"></i> Tipo B
+<span class="pk-badge pk-badge-fire">
+  <i class="pk-icon pk-icon-type-fire-circle" aria-hidden="true"></i> Fire
 </span>
-<span class="pk-badge pk-badge-d">
-  <i class="pk-icon pk-icon-type-d" aria-hidden="true"></i> Tipo D
+<span class="pk-badge pk-badge-electric">
+  <i class="pk-icon pk-icon-type-electric" aria-hidden="true"></i> Electric
 </span>
 
 <!-- Filter Chips -->
 <button class="pk-chip is-active">
-  <i class="pk-icon pk-icon-type-a" aria-hidden="true"></i> Tipo A
+  <i class="pk-icon pk-icon-type-grass" aria-hidden="true"></i> Grass
 </button>
 <button class="pk-chip">
-  <i class="pk-icon pk-icon-type-b" aria-hidden="true"></i> Tipo B
+  <i class="pk-icon pk-icon-type-fire" aria-hidden="true"></i> Fire
 </button>
 <button class="pk-chip">
   <i class="pk-icon pk-icon-refresh pk-icon-sm" aria-hidden="true"></i> Limpar filtros
 </button>
 ```
 
+**Uso dinâmico direto com o retorno da PokéAPI (React / JSX):**
+
+```tsx
+{pokemon.types.map(({ type }) => (
+  <span key={type.name} className={`pk-badge pk-badge-${type.name}`}>
+    <i className={`pk-icon pk-icon-type-${type.name}`} aria-hidden="true" />
+    {type.name}
+  </span>
+))}
+```
+
 ---
 
-## Catálogo Completo de Classes (32 ícones)
+## Catálogo Completo de Classes (39 ícones)
 
 ### Marca & Decoração
 | Classe CSS | Modo | Descrição |
@@ -224,21 +236,28 @@ Importando `pokedex-badges.css` (ou `all.css`), você já tem os componentes de 
 | `.pk-icon-pokeball` | Colorido | Logo Pokéball do header |
 | `.pk-icon-pokeball-watermark` | Mask (`currentColor`) | Marca d'água sólida de fundo e card |
 
-### Tipos de Criaturas
-| Classe CSS | Modo | Descrição |
-|---|---|---|
-| `.pk-icon-type-a` | Colorido | Tipo A — Folha (Planta) |
-| `.pk-icon-type-b` | Colorido | Tipo B — Chama (Filter Chip) |
-| `.pk-icon-type-b-circle` | Colorido | Tipo B — Chama em círculo (Card) |
-| `.pk-icon-type-c` | Colorido | Tipo C — Gota (Água) |
-| `.pk-icon-type-d` | Colorido | Tipo D — Raio (Elétrico) |
-| `.pk-icon-type-e` | Colorido | Tipo E / B — Fantasma roxo |
-| `.pk-icon-type-f-ice` | Colorido | Tipo F — Floco de neve (Gelo) |
-| `.pk-icon-type-f-steel` | Colorido | Tipo F — Cristal hexagonal (Aço) |
-| `.pk-icon-type-g` | Colorido | Tipo G — Estrela (Fada) |
-| `.pk-icon-type-h-moon` | Colorido | Tipo H — Lua crescente (Noturno) |
-| `.pk-icon-type-h-mountain` | Colorido | Tipo H — Montanha (Terra) |
-| `.pk-icon-type-i` | Colorido | Tipo I — Besouro (Inseto) |
+### Tipos Pokémon — 18 tipos da PokéAPI (+ variante Fire Circle)
+| Classe CSS | Badge CSS | Tipo (`type.name`) | Descrição |
+|---|---|---|---|
+| `.pk-icon-type-grass` | `.pk-badge-grass` | `grass` | Planta (Folha) |
+| `.pk-icon-type-fire` | `.pk-badge-fire` | `fire` | Fogo (Chama) |
+| `.pk-icon-type-fire-circle` | `.pk-badge-fire` | `fire` | Fogo (Chama em círculo — Card) |
+| `.pk-icon-type-water` | `.pk-badge-water` | `water` | Água (Gota) |
+| `.pk-icon-type-electric` | `.pk-badge-electric` | `electric` | Elétrico (Raio) |
+| `.pk-icon-type-ghost` | `.pk-badge-ghost` | `ghost` | Fantasma |
+| `.pk-icon-type-ice` | `.pk-badge-ice` | `ice` | Gelo (Floco de neve) |
+| `.pk-icon-type-steel` | `.pk-badge-steel` | `steel` | Aço (Engrenagem / Cristal) |
+| `.pk-icon-type-fairy` | `.pk-badge-fairy` | `fairy` | Fada (Estrela) |
+| `.pk-icon-type-dark` | `.pk-badge-dark` | `dark` | Noturno (Lua crescente) |
+| `.pk-icon-type-ground` | `.pk-badge-ground` | `ground` | Terra (Montanha) |
+| `.pk-icon-type-bug` | `.pk-badge-bug` | `bug` | Inseto (Besouro) |
+| `.pk-icon-type-normal` | `.pk-badge-normal` | `normal` | Normal (Anel concêntrico) |
+| `.pk-icon-type-poison` | `.pk-badge-poison` | `poison` | Veneno (Bolhas tóxicas) |
+| `.pk-icon-type-flying` | `.pk-badge-flying` | `flying` | Voador (Asa) |
+| `.pk-icon-type-fighting` | `.pk-badge-fighting` | `fighting` | Lutador (Punho) |
+| `.pk-icon-type-psychic` | `.pk-badge-psychic` | `psychic` | Psíquico (Olho místico) |
+| `.pk-icon-type-rock` | `.pk-badge-rock` | `rock` | Pedra (Rocha facetada) |
+| `.pk-icon-type-dragon` | `.pk-badge-dragon` | `dragon` | Dragão (Emblema dracônico) |
 
 ### Navegação & Controles de UI
 | Classe CSS | Modo | Descrição |
@@ -297,7 +316,7 @@ O script regenera automaticamente os arquivos em `svg/*.svg` e o `css/pokedex-ic
 
 ## Como Usar os SVGs no Figma
 
-Todos os 32 ícones individuais estão em `svg/*.svg` normalizados em `24×24`:
+Todos os 39 ícones individuais estão em `svg/*.svg` normalizados em `24×24`:
 
 1. Arraste os arquivos `.svg` desejados diretamente para a página `🎨 Design System` do Figma (ou clique em **SVG** no preview em `http://localhost:4173` e dê `Ctrl+V`).
 2. Selecione as camadas vetoriais internas de cada componente de ícone e defina **Constraints → Scale** (Horizontal e Vertical) para que o redimensionamento das instâncias mantenha o alinhamento centralizado.

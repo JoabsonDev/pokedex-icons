@@ -27,45 +27,78 @@
   --color-border-default: #CBD5E1;
   --color-border-active: #22C55E;
 
-  /* Creature Type Palette (Background, Border, Foreground) */
-  --color-type-a-bg: #B7F0B7;
-  --color-type-a-border: #7CD686;
-  --color-type-a-fg: #15803D;
+  /* Pokémon Type Palette — Semantic PokéAPI names (Background, Border, Foreground) */
+  --color-type-grass-bg: #B7F0B7;
+  --color-type-grass-border: #7CD686;
+  --color-type-grass-fg: #15803D;
 
-  --color-type-b-bg: #FDBA8C;
-  --color-type-b-border: #F99A58;
-  --color-type-b-fg: #C2410C;
+  --color-type-fire-bg: #FDBA8C;
+  --color-type-fire-border: #F99A58;
+  --color-type-fire-fg: #C2410C;
 
-  --color-type-c-bg: #BAE6FD;
-  --color-type-c-border: #7DD3FC;
-  --color-type-c-fg: #0369A1;
+  --color-type-water-bg: #BAE6FD;
+  --color-type-water-border: #7DD3FC;
+  --color-type-water-fg: #0369A1;
 
-  --color-type-d-bg: #FDE68A;
-  --color-type-d-border: #FACC15;
-  --color-type-d-fg: #A16207;
+  --color-type-electric-bg: #FDE68A;
+  --color-type-electric-border: #FACC15;
+  --color-type-electric-fg: #A16207;
 
-  --color-type-e-bg: #E6D0FC;
-  --color-type-e-border: #C4A1F7;
-  --color-type-e-fg: #6D28D9;
+  --color-type-ghost-bg: #E6D0FC;
+  --color-type-ghost-border: #C4A1F7;
+  --color-type-ghost-fg: #6D28D9;
 
-  --color-type-f-bg: #CBE4F9;
-  --color-type-f-ice-bg: #CFFAFE;
-  --color-type-f-steel-bg: #DCE4EE;
-  --color-type-f-border: #7DD3FC;
-  --color-type-f-fg: #0E7490;
+  --color-type-ice-bg: #CFFAFE;
+  --color-type-ice-border: #7DD3FC;
+  --color-type-ice-fg: #0E7490;
 
-  --color-type-g-bg: #FBCFE8;
-  --color-type-g-border: #F472B6;
-  --color-type-g-fg: #BE185D;
+  --color-type-steel-bg: #DCE4EE;
+  --color-type-steel-border: #CBD5E1;
+  --color-type-steel-fg: #475569;
 
-  --color-type-h-bg: #D6C2AD;
-  --color-type-h-earth-bg: #E5B993;
-  --color-type-h-border: #B89B84;
-  --color-type-h-fg: #5D4037;
+  --color-type-fairy-bg: #FBCFE8;
+  --color-type-fairy-border: #F472B6;
+  --color-type-fairy-fg: #BE185D;
 
-  --color-type-i-bg: #D9F99D;
-  --color-type-i-border: #A3E635;
-  --color-type-i-fg: #4D7C0F;
+  --color-type-dark-bg: #D6C2AD;
+  --color-type-dark-border: #B89B84;
+  --color-type-dark-fg: #5D4037;
+
+  --color-type-ground-bg: #E5B993;
+  --color-type-ground-border: #D99B66;
+  --color-type-ground-fg: #7C441A;
+
+  --color-type-bug-bg: #D9F99D;
+  --color-type-bug-border: #A3E635;
+  --color-type-bug-fg: #4D7C0F;
+
+  --color-type-normal-bg: #E2E8F0;
+  --color-type-normal-border: #CBD5E1;
+  --color-type-normal-fg: #475569;
+
+  --color-type-poison-bg: #F3E8FF;
+  --color-type-poison-border: #D8B4FE;
+  --color-type-poison-fg: #7E22CE;
+
+  --color-type-flying-bg: #E0F2FE;
+  --color-type-flying-border: #7DD3FC;
+  --color-type-flying-fg: #0369A1;
+
+  --color-type-fighting-bg: #FECACA;
+  --color-type-fighting-border: #F87171;
+  --color-type-fighting-fg: #B91C1C;
+
+  --color-type-psychic-bg: #FCE7F3;
+  --color-type-psychic-border: #F472B6;
+  --color-type-psychic-fg: #BE185D;
+
+  --color-type-rock-bg: #FEF3C7;
+  --color-type-rock-border: #D97706;
+  --color-type-rock-fg: #92400E;
+
+  --color-type-dragon-bg: #E0E7FF;
+  --color-type-dragon-border: #818CF8;
+  --color-type-dragon-fg: #4338CA;
 
   /* Spacing */
   --spacing-xs: 4px;

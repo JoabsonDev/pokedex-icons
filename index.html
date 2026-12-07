@@ -231,14 +231,33 @@
       color: var(--color-text-primary);
     }
     .code-wrap {
-      position: relative;
+      display: flex;
+      flex-direction: column;
       background: #0F172A;
       color: #E2E8F0;
+      border: 1px solid #1E293B;
       border-radius: var(--radius-md);
       overflow: hidden;
     }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 12px 7px 16px;
+      background: #1E293B;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .code-lang {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #94A3B8;
+    }
     .code-wrap pre {
-      padding: 14px 86px 14px 16px;
+      padding: 14px 16px;
       overflow-x: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12.5px;
@@ -246,22 +265,25 @@
       margin: 0;
     }
     .code-copy-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.08);
-      color: #F8FAFC;
-      padding: 4px 10px;
+      border: 1px solid #475569;
+      background: #334155;
+      color: #FFFFFF;
+      padding: 4px 12px;
       border-radius: var(--radius-sm);
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
     .code-copy-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
+      background: #475569;
+      border-color: #64748B;
+    }
+    .code-copy-btn.is-copied {
+      background: #15803D;
+      border-color: #22C55E;
+      color: #FFFFFF;
     }
     code.inline {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -293,6 +315,7 @@
       gap: 20px;
     }
     .doc-card {
+      min-width: 0;
       background: var(--color-bg-canvas);
       border: 1px solid var(--color-border-subtle);
       border-radius: var(--radius-lg);
@@ -549,7 +572,7 @@
       <a class="nav-link" href="#instalacao">Instalação</a>
       <a class="nav-link" href="#importar">Como Importar</a>
       <a class="nav-link" href="#guia-uso">Guia de Uso</a>
-      <a class="nav-link" href="#catalogo">Catálogo (32)</a>
+      <a class="nav-link" href="#catalogo">Catálogo (39)</a>
       <a class="nav-link cta" href="https://github.com/JoabsonDev/pokedex-icons" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </header>
@@ -562,15 +585,15 @@
         Pokédex Icons — Biblioteca CSS Pura
       </h1>
       <p>
-        Biblioteca <strong>CSS pura</strong> (zero JavaScript, zero dependências) com <strong>32 ícones vetoriais em SVG</strong>,
+        Biblioteca <strong>CSS pura</strong> (zero JavaScript, zero dependências) com <strong>39 ícones vetoriais em SVG</strong> (incluindo todos os <strong>18 tipos oficiais da PokéAPI</strong>),
         <strong>Design Tokens</strong> sincronizados com o Figma e componentes prontos de <strong>Badges</strong> e <strong>Filter Chips</strong>
         para projetos Pokédex.
       </p>
       <div class="feature-pills">
         <span class="feature-pill"><i class="pk-icon pk-icon-bolt pk-icon-sm" style="color:#E11D48" aria-hidden="true"></i> Zero JS e zero dependências</span>
-        <span class="feature-pill"><i class="pk-icon pk-icon-type-a pk-icon-sm" aria-hidden="true"></i> Ícones coloridos fiéis ao design</span>
+        <span class="feature-pill"><i class="pk-icon pk-icon-type-grass pk-icon-sm" aria-hidden="true"></i> 18 tipos semânticos da PokéAPI</span>
         <span class="feature-pill"><i class="pk-icon pk-icon-heart pk-icon-sm" style="color:#E11D48" aria-hidden="true"></i> Mask herdando currentColor</span>
-        <span class="feature-pill"><i class="pk-icon pk-icon-stats pk-icon-sm" aria-hidden="true"></i> 32 SVGs individuais para Figma</span>
+        <span class="feature-pill"><i class="pk-icon pk-icon-stats pk-icon-sm" aria-hidden="true"></i> 39 SVGs individuais para Figma</span>
       </div>
     </section>
 
@@ -598,7 +621,10 @@
         <div class="code-group">
           <span class="code-label">Via jsDelivr (GitHub — gratuito e instantâneo)</span>
           <div class="code-wrap">
-            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <div class="code-bar">
+              <span class="code-lang">HTML</span>
+              <button class="code-copy-btn" data-copy-code>Copiar</button>
+            </div>
             <pre><code>&lt;!-- Pacote completo (Tokens + Ícones + Badges/Chips) --&gt;
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JoabsonDev/pokedex-icons@v1.0.0/dist/pokedex-all.min.css" /&gt;
 
@@ -609,7 +635,10 @@
         <div class="code-group">
           <span class="code-label">Via jsDelivr ou unpkg (quando publicado no npm)</span>
           <div class="code-wrap">
-            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <div class="code-bar">
+              <span class="code-lang">HTML</span>
+              <button class="code-copy-btn" data-copy-code>Copiar</button>
+            </div>
             <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pokedex-icons@1.0.0/dist/pokedex-all.min.css" /&gt;
 &lt;!-- ou --&gt;
 &lt;link rel="stylesheet" href="https://unpkg.com/pokedex-icons@1.0.0/dist/pokedex-all.min.css" /&gt;</code></pre>
@@ -622,21 +651,30 @@
         <div class="code-group">
           <span class="code-label">Direto do repositório GitHub</span>
           <div class="code-wrap">
-            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <div class="code-bar">
+              <span class="code-lang">Bash</span>
+              <button class="code-copy-btn" data-copy-code>Copiar</button>
+            </div>
             <pre><code>npm install github:JoabsonDev/pokedex-icons</code></pre>
           </div>
         </div>
         <div class="code-group">
           <span class="code-label">A partir de uma pasta local</span>
           <div class="code-wrap">
-            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <div class="code-bar">
+              <span class="code-lang">Bash</span>
+              <button class="code-copy-btn" data-copy-code>Copiar</button>
+            </div>
             <pre><code>npm install ../pokedex-figma/pokedex-icons</code></pre>
           </div>
         </div>
         <div class="code-group">
           <span class="code-label">Via registro npm (caso publicado)</span>
           <div class="code-wrap">
-            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <div class="code-bar">
+              <span class="code-lang">Bash</span>
+              <button class="code-copy-btn" data-copy-code>Copiar</button>
+            </div>
             <pre><code>npm install pokedex-icons</code></pre>
           </div>
         </div>
@@ -648,7 +686,10 @@
           Copie apenas a pasta <code class="inline">css/</code> para dentro do seu projeto (ex.: <code class="inline">src/styles/pokedex-icons/</code> ou <code class="inline">public/css/</code>):
         </p>
         <div class="code-wrap">
-          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <div class="code-bar">
+            <span class="code-lang">Estrutura</span>
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+          </div>
           <pre><code>seu-projeto/
 └── styles/
     └── pokedex-icons/
@@ -678,7 +719,10 @@
 
       <div class="tab-panel active" id="import-html">
         <div class="code-wrap">
-          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <div class="code-bar">
+            <span class="code-lang">HTML</span>
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+          </div>
           <pre><code>&lt;!-- Tudo junto (Tokens + Ícones + Badges/Chips) --&gt;
 &lt;link rel="stylesheet" href="./css/all.css" /&gt;
 
@@ -690,7 +734,10 @@
       <div class="tab-panel" id="import-js">
         <p class="muted-text">No arquivo principal (<code class="inline">main.tsx</code>, <code class="inline">main.js</code>, <code class="inline">app/layout.tsx</code> ou <code class="inline">App.vue</code>):</p>
         <div class="code-wrap">
-          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <div class="code-bar">
+            <span class="code-lang">JS / TS</span>
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+          </div>
           <pre><code>// Pacote completo (Tokens + Ícones + Badges/Chips)
 import "pokedex-icons/all";
 
@@ -704,14 +751,20 @@ import "pokedex-icons/badges"; // badges e filter chips</code></pre>
       <div class="tab-panel" id="import-css">
         <p class="muted-text">No seu <code class="inline">globals.css</code> ou <code class="inline">index.css</code>:</p>
         <div class="code-wrap">
-          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <div class="code-bar">
+            <span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+          </div>
           <pre><code>@import "pokedex-icons/all";
 /* ou caminho relativo: */
 @import "./styles/pokedex-icons/all.css";</code></pre>
         </div>
         <p class="muted-text">Com <strong>Tailwind CSS</strong>, combine classes utilitárias diretamente com <code class="inline">.pk-icon</code>:</p>
         <div class="code-wrap">
-          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <div class="code-bar">
+            <span class="code-lang">HTML + Tailwind</span>
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+          </div>
           <pre><code>&lt;i class="pk-icon pk-icon-heart pk-icon-md text-rose-600"&gt;&lt;/i&gt;
 &lt;i class="pk-icon pk-icon-swords pk-icon-lg text-slate-700"&gt;&lt;/i&gt;</code></pre>
         </div>
@@ -736,9 +789,13 @@ import "pokedex-icons/badges"; // badges e filter chips</code></pre>
             <p class="muted-text">Todo ícone usa a classe base <code class="inline">.pk-icon</code> + o nome <code class="inline">.pk-icon-&lt;nome&gt;</code>:</p>
           </div>
           <div class="code-wrap">
-            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <div class="code-bar">
+              <span class="code-lang">HTML</span>
+              <button class="code-copy-btn" data-copy-code>Copiar</button>
+            </div>
             <pre><code>&lt;i class="pk-icon pk-icon-pokeball pk-icon-2xl" aria-hidden="true"&gt;&lt;/i&gt;
-&lt;i class="pk-icon pk-icon-type-a pk-icon-lg" aria-hidden="true"&gt;&lt;/i&gt;
+&lt;i class="pk-icon pk-icon-type-water pk-icon-lg" aria-hidden="true"&gt;&lt;/i&gt;
+&lt;i class="pk-icon pk-icon-type-fairy pk-icon-lg" aria-hidden="true"&gt;&lt;/i&gt;
 &lt;i class="pk-icon pk-icon-heart pk-icon-md" aria-hidden="true"&gt;&lt;/i&gt;</code></pre>
           </div>
           <div class="callout">
@@ -755,7 +812,10 @@ import "pokedex-icons/badges"; // badges e filter chips</code></pre>
             </p>
           </div>
           <div class="code-wrap">
-            <button class="code-copy-btn" data-copy-code>Copiar</button>
+            <div class="code-bar">
+              <span class="code-lang">HTML</span>
+              <button class="code-copy-btn" data-copy-code>Copiar</button>
+            </div>
             <pre><code>&lt;!-- Cor inline --&gt;
 &lt;i class="pk-icon pk-icon-heart pk-icon-md" style="color: #E11D48"&gt;&lt;/i&gt;
 
@@ -829,8 +889,11 @@ import "pokedex-icons/badges"; // badges e filter chips</code></pre>
         <div class="code-group">
           <span class="code-label">Tamanho customizado via CSS variable</span>
           <div class="code-wrap">
-            <button class="code-copy-btn" data-copy-code>Copiar</button>
-            <pre><code>&lt;i class="pk-icon pk-icon-type-a" style="--pk-icon-size: 36px"&gt;&lt;/i&gt;</code></pre>
+            <div class="code-bar">
+              <span class="code-lang">HTML</span>
+              <button class="code-copy-btn" data-copy-code>Copiar</button>
+            </div>
+            <pre><code>&lt;i class="pk-icon pk-icon-type-grass" style="--pk-icon-size: 36px"&gt;&lt;/i&gt;</code></pre>
           </div>
         </div>
       </div>
@@ -838,39 +901,60 @@ import "pokedex-icons/badges"; // badges e filter chips</code></pre>
       <!-- Badges e Chips -->
       <div class="doc-card">
         <div>
-          <h3 class="sub-heading">4. Badges de Tipo e Filter Chips Prontos</h3>
-          <p class="muted-text">Importando <code class="inline">pokedex-badges.css</code> (ou <code class="inline">all.css</code>), você já conta com badges SM/MD e filter chips alinhados:</p>
+          <h3 class="sub-heading">4. Badges de Tipo, Filter Chips e Integração com a PokéAPI</h3>
+          <p class="muted-text">Todas as classes de tipo seguem exatamente o campo <code class="inline">type.name</code> da <strong>PokéAPI</strong> (<code class="inline">grass</code>, <code class="inline">fire</code>, <code class="inline">water</code>, <code class="inline">fairy</code>, etc.):</p>
         </div>
         <div class="code-wrap">
-          <button class="code-copy-btn" data-copy-code>Copiar</button>
+          <div class="code-bar">
+            <span class="code-lang">HTML</span>
+            <button class="code-copy-btn" data-copy-code>Copiar</button>
+          </div>
           <pre><code>&lt;!-- Badges MD (Tela de Detalhes — com borda colorida de 1.5px) --&gt;
-&lt;span class="pk-badge pk-badge-md pk-badge-a"&gt;
-  &lt;i class="pk-icon pk-icon-type-a" aria-hidden="true"&gt;&lt;/i&gt; Tipo A
+&lt;span class="pk-badge pk-badge-md pk-badge-water"&gt;
+  &lt;i class="pk-icon pk-icon-type-water" aria-hidden="true"&gt;&lt;/i&gt; Water
+&lt;/span&gt;
+&lt;span class="pk-badge pk-badge-md pk-badge-fairy"&gt;
+  &lt;i class="pk-icon pk-icon-type-fairy" aria-hidden="true"&gt;&lt;/i&gt; Fairy
 &lt;/span&gt;
 
 &lt;!-- Badges SM (Cards da Home) --&gt;
-&lt;span class="pk-badge pk-badge-b"&gt;
-  &lt;i class="pk-icon pk-icon-type-b-circle" aria-hidden="true"&gt;&lt;/i&gt; Tipo B
+&lt;span class="pk-badge pk-badge-fire"&gt;
+  &lt;i class="pk-icon pk-icon-type-fire-circle" aria-hidden="true"&gt;&lt;/i&gt; Fire
 &lt;/span&gt;
 
 &lt;!-- Filter Chips --&gt;
 &lt;button class="pk-chip is-active"&gt;
-  &lt;i class="pk-icon pk-icon-type-a" aria-hidden="true"&gt;&lt;/i&gt; Tipo A
+  &lt;i class="pk-icon pk-icon-type-grass" aria-hidden="true"&gt;&lt;/i&gt; Grass
 &lt;/button&gt;
 &lt;button class="pk-chip"&gt;
   &lt;i class="pk-icon pk-icon-refresh pk-icon-sm" aria-hidden="true"&gt;&lt;/i&gt; Limpar filtros
 &lt;/button&gt;</code></pre>
         </div>
+        <div class="code-group">
+          <span class="code-label">Uso dinâmico com o retorno da PokéAPI (React / JSX)</span>
+          <div class="code-wrap">
+            <div class="code-bar">
+              <span class="code-lang">JSX / TSX</span>
+              <button class="code-copy-btn" data-copy-code>Copiar</button>
+            </div>
+            <pre><code>{pokemon.types.map(({ type }) =&gt; (
+  &lt;span key={type.name} className={`pk-badge pk-badge-${type.name}`}&gt;
+    &lt;i className={`pk-icon pk-icon-type-${type.name}`} aria-hidden="true" /&gt;
+    {type.name}
+  &lt;/span&gt;
+))}</code></pre>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 4. Catálogo Completo (32 ícones) -->
+    <!-- 4. Catálogo Completo (39 ícones) -->
     <section id="catalogo" class="section">
       <div class="section-header">
         <div>
           <h2 class="section-title">
             <i class="pk-icon pk-icon-home pk-icon-lg" style="color:#E11D48" aria-hidden="true"></i>
-            Catálogo Completo — 32 Ícones
+            Catálogo Completo — 39 Ícones
           </h2>
           <p class="section-sub">Clique em <strong>Copiar HTML</strong> para copiar a tag pronta ou em <strong>SVG</strong> para colar direto no Figma (<code class="inline">Ctrl+V</code>).</p>
         </div>
@@ -887,12 +971,12 @@ import "pokedex-icons/badges"; // badges e filter chips</code></pre>
       <div class="catalog-toolbar">
         <div class="search-box">
           <i class="pk-icon pk-icon-search pk-icon-md" aria-hidden="true"></i>
-          <input id="searchInput" class="search-input" type="search" placeholder="Buscar ícone por nome ou classe..." aria-label="Buscar ícone" />
+          <input id="searchInput" class="search-input" type="search" placeholder="Buscar ícone (ex: water, fairy, fire, heart)..." aria-label="Buscar ícone" />
         </div>
         <div class="filter-pills" id="categoryFilters">
-          <button class="filter-pill active" data-cat="all">Todos (32)</button>
+          <button class="filter-pill active" data-cat="all">Todos (39)</button>
           <button class="filter-pill" data-cat="marca">Marca (2)</button>
-          <button class="filter-pill" data-cat="tipos">Tipos (12)</button>
+          <button class="filter-pill" data-cat="tipos">Tipos PokéAPI (19)</button>
           <button class="filter-pill" data-cat="ui">UI &amp; Navegação (11)</button>
           <button class="filter-pill" data-cat="atributos">Atributos (7)</button>
         </div>
@@ -906,11 +990,11 @@ import "pokedex-icons/badges"; // badges e filter chips</code></pre>
       <div class="footer-grid">
         <div>
           <h2 class="section-title" style="font-size:17px; margin-bottom:10px;">
-            <i class="pk-icon pk-icon-type-g pk-icon-md" aria-hidden="true"></i>
+            <i class="pk-icon pk-icon-type-fairy pk-icon-md" aria-hidden="true"></i>
             Como Usar os SVGs no Figma
           </h2>
           <ol class="step-list">
-            <li>Todos os 32 arquivos individuais em <code class="inline">svg/*.svg</code> estão normalizados em <code class="inline">24×24</code>.</li>
+            <li>Todos os 39 arquivos individuais em <code class="inline">svg/*.svg</code> estão normalizados em <code class="inline">24×24</code>.</li>
             <li>Clique em <strong>SVG</strong> em qualquer card acima e pressione <strong>Ctrl+V</strong> no Figma (ou arraste os arquivos da pasta <code class="inline">svg/</code>).</li>
             <li>Defina <strong>Constraints → Scale</strong> (Horizontal e Vertical) nas camadas vetoriais para manter o alinhamento centralizado ao redimensionar.</li>
           </ol>
@@ -939,18 +1023,25 @@ import "pokedex-icons/badges"; // badges e filter chips</code></pre>
     const ICONS = [
       { id: "pokeball", label: "Pokéball Logo", cat: "marca", color: null },
       { id: "pokeball-watermark", label: "Pokéball Watermark", cat: "marca", color: "#9BB0D4" },
-      { id: "type-a", label: "Tipo A (Planta)", cat: "tipos", color: null },
-      { id: "type-b", label: "Tipo B (Fogo Filtro)", cat: "tipos", color: null },
-      { id: "type-b-circle", label: "Tipo B (Fogo Card)", cat: "tipos", color: null },
-      { id: "type-c", label: "Tipo C (Água)", cat: "tipos", color: null },
-      { id: "type-d", label: "Tipo D (Elétrico)", cat: "tipos", color: null },
-      { id: "type-e", label: "Tipo E / B (Fantasma)", cat: "tipos", color: null },
-      { id: "type-f-ice", label: "Tipo F (Gelo)", cat: "tipos", color: null },
-      { id: "type-f-steel", label: "Tipo F (Aço)", cat: "tipos", color: null },
-      { id: "type-g", label: "Tipo G (Estrela)", cat: "tipos", color: null },
-      { id: "type-h-moon", label: "Tipo H (Lua)", cat: "tipos", color: null },
-      { id: "type-h-mountain", label: "Tipo H (Montanha)", cat: "tipos", color: null },
-      { id: "type-i", label: "Tipo I (Inseto)", cat: "tipos", color: null },
+      { id: "type-grass", label: "Grass (Planta)", cat: "tipos", color: null },
+      { id: "type-fire", label: "Fire (Fogo)", cat: "tipos", color: null },
+      { id: "type-fire-circle", label: "Fire Circle (Fogo Card)", cat: "tipos", color: null },
+      { id: "type-water", label: "Water (Água)", cat: "tipos", color: null },
+      { id: "type-electric", label: "Electric (Elétrico)", cat: "tipos", color: null },
+      { id: "type-ghost", label: "Ghost (Fantasma)", cat: "tipos", color: null },
+      { id: "type-ice", label: "Ice (Gelo)", cat: "tipos", color: null },
+      { id: "type-steel", label: "Steel (Aço)", cat: "tipos", color: null },
+      { id: "type-fairy", label: "Fairy (Fada)", cat: "tipos", color: null },
+      { id: "type-dark", label: "Dark (Noturno)", cat: "tipos", color: null },
+      { id: "type-ground", label: "Ground (Terra)", cat: "tipos", color: null },
+      { id: "type-bug", label: "Bug (Inseto)", cat: "tipos", color: null },
+      { id: "type-normal", label: "Normal", cat: "tipos", color: null },
+      { id: "type-poison", label: "Poison (Veneno)", cat: "tipos", color: null },
+      { id: "type-flying", label: "Flying (Voador)", cat: "tipos", color: null },
+      { id: "type-fighting", label: "Fighting (Lutador)", cat: "tipos", color: null },
+      { id: "type-psychic", label: "Psychic (Psíquico)", cat: "tipos", color: null },
+      { id: "type-rock", label: "Rock (Pedra)", cat: "tipos", color: null },
+      { id: "type-dragon", label: "Dragon (Dragão)", cat: "tipos", color: null },
       { id: "home", label: "Home (Catálogo)", cat: "ui", color: "#E11D48" },
       { id: "info", label: "Info (Sobre)", cat: "ui", color: "#1E293B" },
       { id: "search", label: "Buscar", cat: "ui", color: "#64748B" },
@@ -1041,13 +1132,18 @@ import "pokedex-icons/badges"; // badges e filter chips</code></pre>
     // Botões de copiar blocos de código
     document.querySelectorAll("[data-copy-code]").forEach(btn => {
       btn.addEventListener("click", async () => {
-        const code = btn.parentElement.querySelector("pre code");
+        const wrap = btn.closest(".code-wrap");
+        const code = wrap && wrap.querySelector("pre code");
         if (!code) return;
         await navigator.clipboard.writeText(code.textContent);
         const original = btn.textContent;
         btn.textContent = "Copiado!";
+        btn.classList.add("is-copied");
         showToast("Código copiado para a área de transferência!");
-        setTimeout(() => { btn.textContent = original; }, 1400);
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove("is-copied");
+        }, 1400);
       });
     });
 
